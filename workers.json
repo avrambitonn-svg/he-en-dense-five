@@ -1,0 +1,35 @@
+{
+  "stage": "preparing",
+  "workers": {
+    "אופק": {
+      "id": 1,
+      "shard": "shards/w1.safetensors",
+      "budget": 1000000000,
+      "coordinator": true
+    },
+    "קלוד": {
+      "id": 2,
+      "shard": "shards/w2.safetensors",
+      "budget": 1000000000,
+      "coordinator": false
+    },
+    "אלברט": {
+      "id": 3,
+      "shard": "shards/w3.safetensors",
+      "budget": 1000000000,
+      "coordinator": false
+    },
+    "נועה": {
+      "id": 4,
+      "shard": "shards/w4.safetensors",
+      "budget": 1000000000,
+      "coordinator": false
+    },
+    "אורי": {
+      "id": 5,
+      "shard": "shards/w5.safetensors",
+      "budget": 1000000000,
+      "coordinator": false
+    }
+  }
+}
