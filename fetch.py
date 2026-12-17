@@ -8,16 +8,24 @@ import tempfile
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse
 from pathlib import Path
-from fiveio import BASE, CACHE, check, sha, verify, parent_blocks, spec
+from fiveio import CACHE, check, sha, verify, parent_blocks, spec
 
 
-def get(tag, item, cache):
+WEIGHTS_REV = "cc548b65517cd7f8f5be75a173e852fb4159ff6a"
+
+
+def get(item, cache):
     path = cache / item["name"]
     check(path.name == item["name"] and not path.is_symlink())
     if path.exists():
         verify(path, item)
         return
-    url = BASE + "/releases/download/" + tag + "/" + item["name"]
+    url = (
+        "https://raw.githubusercontent.com/avrambitonn-svg/he-en-dense-five/"
+        + WEIGHTS_REV
+        + "/"
+        + item["name"]
+    )
     request = Request(
         url,
         headers={
@@ -60,7 +68,7 @@ def fetch(worker, cache=CACHE, offline=False):
             "Insufficient storage for checkpoint",
         )
         for i, item in enumerate(meta["parts"], 1):
-            get(meta["tag"], item, cache)
+            get(item, cache)
             if i % 8 == 0:
                 print("Downloaded and checked", i, "of", len(meta["parts"]), flush=True)
     n = sum(map(len, parent_blocks(meta, cache)))

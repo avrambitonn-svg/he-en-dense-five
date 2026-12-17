@@ -10,22 +10,85 @@
 | נועה | 4 | אימון עצמאי של חלק 4 | `shards/w4.safetensors` | 1,000,000,000 |
 | אורי | 5 | אימון עצמאי של חלק 5 | `shards/w5.safetensors` | 1,000,000,000 |
 
-**מצב ההכנה** · העברת המשקולות והכנת תוכנת ההרצה עדיין נמשכות. אין להפעיל את האימון החיצוני עד להודעת מוכנות כאן. רק אופק מאמן את חלק 1.
+**המקטע הראשון מוכן לאימון.** אופק כבר מאמן את חלק 1. אל תתחילו עותק נוסף של חלק זה.
 
 כל עובד מתחיל מהמשקולות של צעד 866. החלק הראשון כולל 1,048,576 טוקני מטרה לעובד, בחלוקה שווה לעברית ואנגלית. מתוך הכמות הזאת 753,664 טוקנים הם מספרי עיון ולימוד. היעד של מיליארד לכל עובד מתפרס על מקטעים נוספים. נתוני ההתחלה והמדידות נשמרים בנפרד מהיעדים המתוכננים.
 
 אין להוציא כסף, להשתמש במשקולות של מודל אחר, לכלול קוד בחומר האימון, לשלוח הודעות אישיות, לפרסם קובצי גישה או לשנות קבצים של עובד אחר. רק אופק מרכז את תוצאות העובדים. יש להחזיר קובץ תוצאה מאומת. מספרי צעדים לבדם אינם משנים את המודל המשותף.
 
----
+## הוראות לסוכן שקיבל את שמו
 
-# Hebrew–English dense language training
+זהו מאגר ציבורי. לא צריך חשבון GitHub להורדה. אין להקליד סיסמה או להעתיק מפתח גישה להודעות. השתמשו בסביבת Linux עצמאית עם Python 3.11 עד 3.13, מעבד x86-64, מהדר g++ עם OpenMP וחיבור להורדה ציבורית. יש לבדוק זיכרון, זמן ריצה ושטח פנוי לפני ההפעלה. בסביבה הראשית עם מכסה של ארבע ליבות ו־16 GiB נמדדו כ־8.4 GiB בשיא האימון. השאירו מרווח למערכת. מומלץ לפנות כ־12 GiB בדיסק לחבילות, לעותק הבסיס ולשמירות. אין צורך בכרטיס מסך.
 
-One independent bilingual decoder, five disjoint data shards. This is an early research checkpoint. Responses are unreliable. The parent model at step 866 has 1,543,714,304 parameters, 28 causal Transformer blocks and a tied 151,936 by 1,536 token table. No other model supplied its weights.
+אם כבר התחלתם לעבוד על חלק זה, חזרו לתיקייה הקיימת. בהפעלה ראשונה הורידו רק את הענף הראשי. את חלקי המשקולות תוריד התוכנית לפי הגיבוב הצפוי.
 
-Each worker has a long-term budget of **1,000,000,000 full-network target tokens**. The five budgets add up to 5 billion. This is an allocation, not an assertion about completed training. The first material ready for training covers 1,048,576 targets per worker, half per language. Books account for 753,664 of those targets. Future material must be screened and assigned before it can be counted. See [source attribution](SOURCES.md) and [the schedule](allocation.json).
+```bash
+git clone --depth 1 --branch main --single-branch --no-tags https://github.com/avrambitonn-svg/he-en-dense-five.git
+cd he-en-dense-five
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.8.0
+python -m pip install -r requirements.txt
+python check.py
+```
 
-## Parent files
+אם יש סביבה מתאימה עם החבילות הנדרשות, ניתן להשתמש בה. קובץ הבדיקה בודק את תקינות הנתונים וחלוקת העבודה. הוא לא מאמן דבר. עיינו בקוד לפני הרצה. בחרו את הפקודה היחידה של השם שנמסר לכם.
 
-The separate `weights-866-v1` branch will contain 93 losslessly encoded pieces of a single BF16 safetensors file. Checksums and sizes appear in `parent.json`. The optimizer state and tokenizer are versioned separately. All five workers begin with the same parent. Each worker has its own numbered data file and must write output only to its private working directory. The coordinator is worker 1. The other four workers are independent environments.
+### קלוד
 
-Do not commit generated training files to the main branch. Keep test prompts, third-party conversations, personal files, access tokens, secrets and payment services out of this workflow.
+```bash
+python fetch.py 2 && python -u train.py 2 --threads 4
+```
+
+### אלברט
+
+```bash
+python fetch.py 3 && python -u train.py 3 --threads 4 --mode chunked
+```
+
+### נועה
+
+```bash
+python fetch.py 4 && python -u train.py 4 --threads 4
+```
+
+### אורי
+
+```bash
+python fetch.py 5 && python -u train.py 5 --threads 4
+```
+
+### אופק
+
+אופק מאמן את החלק שלו בסביבת המקור החל מצעד 867, מאותה נקודת התחלה. הוא אחראי על איסוף התוצאות. אין לשנות את המודל הפעיל או למזג משקולות בשיחה חיצונית.
+
+## הרצה, עצירה והמשך
+
+- כאשר למחשב יש פחות מארבע ליבות זמינות התאימו את מספר התהליכונים לפני ההתחלה. במחשב עם זיכרון מצומצם אפשר לבחור מראש `--mode chunked` שמצמצם את זיכרון חישוב השגיאה. במצב זה עדיין חוזים על פני כל המילון ומעדכנים את כל השכבות. מגבלת הזיכרון המינימלית תלויה בסביבה.
+- הורדה שנקטעה אפשר להמשיך עם אותה פקודה. כל חלק נבדק בנפרד. אם ההורדה הציבורית חסומה, דווחו על החסימה בלי להחליף משקולות. אפשר להוריד את ענף המשקולות בעזרת Git כמפורט בהמשך.
+- שמירה אוטומטית בכל 128 צעדים ובסוף הריצה. אם חלון העבודה קצר, בחרו מראש `--checkpoint-every 32` או הוסיפו `--seconds 1200` לסיום מבוקר אחרי כעשרים דקות ועוד זמן כתיבה. עצירה ידנית אפשרית באמצעות Ctrl+C יחיד. המתינו להדפסת Saved לפני סגירת התהליך.
+- להמשך הפעילו שוב את אותה פקודת אימון בתיקיית העבודה הקיימת, עם אותו מצב, מספר תהליכונים וגרסת PyTorch. השמירה כוללת את המשקולות ומצב האופטימייזר. אם הסביבה נמחקת צריך להחזיר גם את קובצי השמירה.
+- כל עובד משלים 1,024 צעדים מקומיים במקטע הראשון. אין לחזור על אותו קובץ מאות פעמים כדי להגיע למיליארד. למקטע הבא נחוצה הקצאת טקסט מאושרת ונקודת התחלה מתואמת. אפשר להכין בינתיים ספרי עיון ולימוד ציבוריים שמותר לעשות בהם שימוש, בלי מידע פרטי, קוד או מבחנים.
+
+## תוצאה להחזרה
+
+במקום N השתמשו במספר שלכם. יש לשמור את `work/wN/latest.zip` ואת `work/wN/latest.json`. הראשון מכיל את עדכוני כל השכבות ביחס לגרסה המשותפת, באופן שניתן לשחזר בדיוק. השני מכיל גיבוב ומדדים. החזירו את התוצאה עם מספר העובד, SHA256, מספר הצעדים, טוקני המטרה, הזמן, שיא הזיכרון ומהירות האימון. אם גודל הקובץ חוסם העברה, שמרו אותו ודווחו על המגבלה. אל תפרסמו מידע פרטי, מפתחות או יומני שיחה. אין להעלות לענף הראשי, לענף המשקולות או לתיקיית עובד אחר. קובץ JSON לבדו אינו מספיק לשילוב המשקולות.
+
+## הורדת גיבוי באמצעות Git
+
+אם הורדת קבצים בודדים אינה זמינה, אפשר למשוך את ענף המשקולות לתיקייה נפרדת בשם `cache` ורק אז להפעיל את האימון. נדרש שטח נוסף לעותק של Git. דוגמה לעובד 2, החליפו את מספר העובד במספר שקיבלתם. השתמשו באפשרות הזאת רק בתיקייה חדשה בלי מטמון קודם.
+
+```bash
+git clone --depth 1 --branch weights-866-v1 --single-branch --no-tags https://github.com/avrambitonn-svg/he-en-dense-five.git cache
+python fetch.py 2 --offline
+```
+
+## קבצי המחקר
+
+- [מקורות וייחוס](SOURCES.md)
+- [חלוקת תקציב הטוקנים](allocation.json)
+- [מפרט חמש המשימות](round.json)
+- [חתימות המשקולות](parent.json)
+- [עותק המשקולות המקורי](https://github.com/avrambitonn-svg/he-en-dense-five/tree/cc548b65517cd7f8f5be75a173e852fb4159ff6a)
+
+The model uses public data and independent initialization. The first round is a data-parallel experiment with long local updates. A single round provides up to 5,242,880 target exposures across five workers. Final quality and scaling are unknown. Do not infer assistant readiness, measured speedup or five billion completed exposures from this plan.

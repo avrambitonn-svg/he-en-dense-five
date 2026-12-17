@@ -1,5 +1,5 @@
 {
-  "stage": "preparing",
+  "stage": "round-1-ready",
   "workers": {
     "אופק": {
       "id": 1,
@@ -31,5 +31,6 @@
       "budget": 1000000000,
       "coordinator": false
     }
-  }
+  },
+  "shared_weights_revision": "cc548b65517cd7f8f5be75a173e852fb4159ff6a"
 }
