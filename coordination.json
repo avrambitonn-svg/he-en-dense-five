@@ -1,0 +1,113 @@
+{
+  "epoch": "book-866-v1",
+  "first_step": 866,
+  "members": {
+    "1": {
+      "assignment": "033cd19b5695684729eb36488a42578cb58f5999051a1e9e747ab42a000cdf77",
+      "branch": "progress/866/w01",
+      "budget": 1000000000,
+      "initial_targets": 1048576,
+      "shard": "1e1a4642c98797551724d3bfea639dce5bf0830d4dbfc1892be140d997cd0d41"
+    },
+    "10": {
+      "assignment": "f2ccd7566da64fd8e41efff6320e0713bb4a944cb5d7584c0a786bab7ee43273",
+      "branch": "progress/866/w10",
+      "budget": 1000000000,
+      "initial_targets": 1048576,
+      "shard": "4c9b58d814e04717f144af880620b1c3cecf7241cd3b430e4d138b4e14733060"
+    },
+    "11": {
+      "assignment": "f2ccd7566da64fd8e41efff6320e0713bb4a944cb5d7584c0a786bab7ee43273",
+      "branch": "progress/866/w11",
+      "budget": 1000000000,
+      "initial_targets": 1048576,
+      "shard": "d2814502cd6c62137226d93bfd73cc81d8c59a985937c698fb407e69f23b5e0b"
+    },
+    "12": {
+      "assignment": "f2ccd7566da64fd8e41efff6320e0713bb4a944cb5d7584c0a786bab7ee43273",
+      "branch": "progress/866/w12",
+      "budget": 1000000000,
+      "initial_targets": 1048576,
+      "shard": "3b3153aa12617e784842ed167b280bf7742f296da6e9f84a4c17e601894a9061"
+    },
+    "13": {
+      "assignment": "f2ccd7566da64fd8e41efff6320e0713bb4a944cb5d7584c0a786bab7ee43273",
+      "branch": "progress/866/w13",
+      "budget": 1000000000,
+      "initial_targets": 1048576,
+      "shard": "be2122d8ad4cb8a4807473ff7f3fcc71699adcb05f7f6ee714ab22998f8aba6c"
+    },
+    "14": {
+      "assignment": "f2ccd7566da64fd8e41efff6320e0713bb4a944cb5d7584c0a786bab7ee43273",
+      "branch": "progress/866/w14",
+      "budget": 1000000000,
+      "initial_targets": 1048576,
+      "shard": "38f660134ae4089f5e4675141eb39f8746e621a0b0f5b1936eaffb01aa4aeb4b"
+    },
+    "15": {
+      "assignment": "f2ccd7566da64fd8e41efff6320e0713bb4a944cb5d7584c0a786bab7ee43273",
+      "branch": "progress/866/w15",
+      "budget": 1000000000,
+      "initial_targets": 1048576,
+      "shard": "6a186ac98a55046d51df7c4797189a2b6508070f254108bf3c308ba997f268b5"
+    },
+    "2": {
+      "assignment": "033cd19b5695684729eb36488a42578cb58f5999051a1e9e747ab42a000cdf77",
+      "branch": "progress/866/w02",
+      "budget": 1000000000,
+      "initial_targets": 1048576,
+      "shard": "ecc73213ea2865c94fd01ae747d256f28feadf038ac1d7f5cbfc41ecca0b8591"
+    },
+    "3": {
+      "assignment": "033cd19b5695684729eb36488a42578cb58f5999051a1e9e747ab42a000cdf77",
+      "branch": "progress/866/w03",
+      "budget": 1000000000,
+      "initial_targets": 1048576,
+      "shard": "2376634f1f3313b444f1f4ae7275a614542209613754f6d7dbfa910dcd451f7a"
+    },
+    "4": {
+      "assignment": "033cd19b5695684729eb36488a42578cb58f5999051a1e9e747ab42a000cdf77",
+      "branch": "progress/866/w04",
+      "budget": 1000000000,
+      "initial_targets": 1048576,
+      "shard": "6f94edfd02c3603ee7280fcd1838d6b69f668756ccc76ed227903494d9cbe4ea"
+    },
+    "5": {
+      "assignment": "033cd19b5695684729eb36488a42578cb58f5999051a1e9e747ab42a000cdf77",
+      "branch": "progress/866/w05",
+      "budget": 1000000000,
+      "initial_targets": 1048576,
+      "shard": "abd7a32b2aca2a9d2719a6d8983185af8879aa0f9c851d7da0259e9cd7e2764e"
+    },
+    "6": {
+      "assignment": "f2ccd7566da64fd8e41efff6320e0713bb4a944cb5d7584c0a786bab7ee43273",
+      "branch": "progress/866/w06",
+      "budget": 1000000000,
+      "initial_targets": 1048576,
+      "shard": "ec19c6184f452409ab6881be3c4528fe339cda868a444e138822b19dfa4cc642"
+    },
+    "7": {
+      "assignment": "f2ccd7566da64fd8e41efff6320e0713bb4a944cb5d7584c0a786bab7ee43273",
+      "branch": "progress/866/w07",
+      "budget": 1000000000,
+      "initial_targets": 1048576,
+      "shard": "7dc14f160a6542ae5d3502e4da2839080c257286d7104600f3dd04b75ff37caf"
+    },
+    "8": {
+      "assignment": "f2ccd7566da64fd8e41efff6320e0713bb4a944cb5d7584c0a786bab7ee43273",
+      "branch": "progress/866/w08",
+      "budget": 1000000000,
+      "initial_targets": 1048576,
+      "shard": "398234348b9c9bd0309e8997f7f4a889828352e2757a8ec6f014011d9dc4953f"
+    },
+    "9": {
+      "assignment": "f2ccd7566da64fd8e41efff6320e0713bb4a944cb5d7584c0a786bab7ee43273",
+      "branch": "progress/866/w09",
+      "budget": 1000000000,
+      "initial_targets": 1048576,
+      "shard": "8b6e48a2c8ad538e1d863bff236e3a32d86b71b0b6bed05e998a39307d96aad7"
+    }
+  },
+  "parent": "93e0799edab5ba5392c49f6a6bb12010c55e84e222807fdde853f5edcc873dee",
+  "schema": 1
+}

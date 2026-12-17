@@ -16,6 +16,7 @@ from allocation import plan, WORKERS, PER_WORKER
 ROOT = Path(__file__).resolve().parent
 BASE = "https://github.com/avrambitonn-svg/he-en-dense-five"
 ROUND_ID = "033cd19b5695684729eb36488a42578cb58f5999051a1e9e747ab42a000cdf77"
+TEAM_ID = "f2ccd7566da64fd8e41efff6320e0713bb4a944cb5d7584c0a786bab7ee43273"
 PART = 32 << 20
 MODEL_SIZE = 1543714304
 PARENT_STEP = 866
@@ -64,12 +65,20 @@ def verify(path, rule):
     )
 
 
+def round_id(worker):
+    check(type(worker) is int and worker in WORKERS)
+    return ROUND_ID if worker <= 5 else TEAM_ID
+
+
 def spec(worker):
     if not __debug__:
         raise RuntimeError("Run without -O")
     check(type(worker) is int and worker in WORKERS)
-    check(digest(ROOT / "round.json") == ROUND_ID)
-    book = read(ROOT / "round.json")
+    path = ROOT / ("round.json" if worker <= 5 else "round-team.json")
+    check(digest(path) == round_id(worker))
+    book = read(path)
+    if worker > 5:
+        check(book["first_five_round_sha256"] == ROUND_ID)
     check(digest(ROOT / "parent.json") == book["parent_sha256"])
     parent = read(ROOT / "parent.json")
     check(
@@ -169,7 +178,7 @@ def name(index):
 def sanity(receipt, worker, assignment, parent, require_full=False):
     check(
         receipt["schema"] == 1
-        and receipt["round"] == ROUND_ID
+        and receipt["round"] == round_id(worker)
         and receipt["worker"] == worker
     )
     check(

@@ -30,6 +30,66 @@
       "shard": "shards/w5.safetensors",
       "budget": 1000000000,
       "coordinator": false
+    },
+    "G06": {
+      "id": 6,
+      "shard": "shards/w6.safetensors",
+      "budget": 1000000000,
+      "coordinator": false
+    },
+    "G07": {
+      "id": 7,
+      "shard": "shards/w7.safetensors",
+      "budget": 1000000000,
+      "coordinator": false
+    },
+    "G08": {
+      "id": 8,
+      "shard": "shards/w8.safetensors",
+      "budget": 1000000000,
+      "coordinator": false
+    },
+    "G09": {
+      "id": 9,
+      "shard": "shards/w9.safetensors",
+      "budget": 1000000000,
+      "coordinator": false
+    },
+    "G10": {
+      "id": 10,
+      "shard": "shards/w10.safetensors",
+      "budget": 1000000000,
+      "coordinator": false
+    },
+    "G11": {
+      "id": 11,
+      "shard": "shards/w11.safetensors",
+      "budget": 1000000000,
+      "coordinator": false
+    },
+    "G12": {
+      "id": 12,
+      "shard": "shards/w12.safetensors",
+      "budget": 1000000000,
+      "coordinator": false
+    },
+    "G13": {
+      "id": 13,
+      "shard": "shards/w13.safetensors",
+      "budget": 1000000000,
+      "coordinator": false
+    },
+    "G14": {
+      "id": 14,
+      "shard": "shards/w14.safetensors",
+      "budget": 1000000000,
+      "coordinator": false
+    },
+    "G15": {
+      "id": 15,
+      "shard": "shards/w15.safetensors",
+      "budget": 1000000000,
+      "coordinator": false
     }
   },
   "shared_weights_revision": "cc548b65517cd7f8f5be75a173e852fb4159ff6a"

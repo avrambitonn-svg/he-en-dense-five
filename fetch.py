@@ -86,7 +86,7 @@ def fetch(worker, cache=CACHE, offline=False):
 if __name__ == "__main__":
     os.umask(0o077)
     parser = argparse.ArgumentParser()
-    parser.add_argument("worker", type=int, choices=range(1, 6))
+    parser.add_argument("worker", type=int, choices=range(1, 16))
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--cache", type=Path, default=CACHE)
     args = parser.parse_args()

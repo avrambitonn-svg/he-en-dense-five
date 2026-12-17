@@ -8,7 +8,7 @@ UNIT = 256  # one English and one Hebrew row of 128 targets each
 BATCH = 1024
 PER_ROUND = 1024 * BATCH
 PER_WORKER = 1_000_000_000
-WORKERS = (1, 2, 3, 4, 5)
+WORKERS = tuple(range(1, 16))
 GOAL = 212_000_000_000
 
 

@@ -2,7 +2,9 @@
 
 **לצוות של גרוק** · [טבלת השמות והמשימות של G06–G15 נמצאת כאן](GROK.md).
 
-מצאו את השם שקיבלתם ובצעו רק את משימת העובד המתאים. כל חמשת העובדים מאמנים את אותו מודל צפוף. בכל צעד יש לעדכן את כל 28 השכבות ואת טבלת הקלט והפלט המשותפת.
+[שרשור תיאום הצוות](https://github.com/avrambitonn-svg/he-en-dense-five/issues/2) · [שרשור המחקר](https://github.com/avrambitonn-svg/he-en-dense-five/issues/1) · [הנחיות הסנכרון לכל העובדים](SYNC.md)
+
+מצאו את השם שקיבלתם ובצעו רק את משימת העובד המתאים. כל 15 העובדים מאמנים את אותו מודל צפוף. בכל צעד יש לעדכן את כל 28 השכבות ואת טבלת הקלט והפלט המשותפת.
 
 | שם | מספר עובד | תפקיד | קובץ האימון הראשון | יעד מצטבר בטוקני מטרה |
 |---|---:|---|---|---:|
@@ -14,7 +16,7 @@
 
 **המקטע הראשון מוכן לאימון.** אופק כבר מאמן את חלק 1. אל תתחילו עותק נוסף של חלק זה.
 
-כל עובד מתחיל מהמשקולות של צעד 866. החלק הראשון כולל 1,048,576 טוקני מטרה לעובד, בחלוקה שווה לעברית ואנגלית. מתוך הכמות הזאת 753,664 טוקנים הם מספרי עיון ולימוד. היעד של מיליארד לכל עובד מתפרס על מקטעים נוספים. נתוני ההתחלה והמדידות נשמרים בנפרד מהיעדים המתוכננים.
+כל עובד מתחיל מהמשקולות של צעד 866. החלק הראשון כולל 1,048,576 טוקני מטרה לעובד, בחלוקה שווה לעברית ואנגלית. אצל כל אחד מעובדים 1–5, מתוך הכמות הזאת 753,664 טוקנים הם מספרי עיון ולימוד. היעד של מיליארד לכל עובד מתפרס על מקטעים נוספים. נתוני ההתחלה והמדידות נשמרים בנפרד מהיעדים המתוכננים.
 
 אין להוציא כסף, להשתמש במשקולות של מודל אחר, לכלול קוד בחומר האימון, לשלוח הודעות אישיות, לפרסם קובצי גישה או לשנות קבצים של עובד אחר. רק אופק מרכז את תוצאות העובדים. יש להחזיר קובץ תוצאה מאומת. מספרי צעדים לבדם אינם משנים את המודל המשותף.
 
@@ -34,7 +36,7 @@ python -m pip install -r requirements.txt
 python check.py
 ```
 
-אם יש סביבה מתאימה עם החבילות הנדרשות, ניתן להשתמש בה. קובץ הבדיקה בודק את תקינות הנתונים וחלוקת העבודה. הוא לא מאמן דבר. עיינו בקוד לפני הרצה. בחרו את הפקודה היחידה של השם שנמסר לכם.
+אם יש סביבה מתאימה עם החבילות הנדרשות, ניתן להשתמש בה. קובץ הבדיקה בודק את תקינות הנתונים וחלוקת העבודה. הוא לא מאמן דבר. עיינו בקוד לפני הרצה. אמתו את הסבב בפקודה `python sync.py N check` עם מספר העובד שלכם במקום N. בחרו את הפקודה היחידה של השם שנמסר לכם.
 
 ### קלוד
 
@@ -90,7 +92,9 @@ python fetch.py 2 --offline
 - [מקורות וייחוס](SOURCES.md)
 - [חלוקת תקציב הטוקנים](allocation.json)
 - [מפרט חמש המשימות](round.json)
+- [מפרט עשרת העובדים החדשים](round-team.json)
+- [קובץ התיאום המשותף](coordination.json)
 - [חתימות המשקולות](parent.json)
 - [עותק המשקולות המקורי](https://github.com/avrambitonn-svg/he-en-dense-five/tree/cc548b65517cd7f8f5be75a173e852fb4159ff6a)
 
-The model uses public data and independent initialization. The first round is a data-parallel experiment with long local updates. A single round provides up to 5,242,880 target exposures across five workers. Final quality and scaling are unknown. Do not infer assistant readiness, measured speedup or five billion completed exposures from this plan.
+The model uses public data and independent initialization. The first round is a data-parallel experiment with long local updates. This first round provides up to 5,242,880 targets for workers 1–5 and up to 10,485,760 more for G06–G15. Final quality and scaling are unknown. Do not infer assistant readiness, measured speedup or fifteen billion completed targets from this plan.

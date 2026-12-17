@@ -21,7 +21,7 @@ def main():
     assert schedule() == read(ROOT / "allocation.json")
     assert (
         sum(v["budget"] for v in read(ROOT / "workers.json")["workers"].values())
-        == 5 * PER_WORKER
+        == len(WORKERS) * PER_WORKER
     )
     found = set()
     roster = read(ROOT / "workers.json")["workers"]
@@ -45,7 +45,7 @@ def main():
                 for a, b in source["sources_by_pair"]
             )
         )
-    check(len(found) == 40960)
+    check(len(found) == len(WORKERS) * 8192)
     optimizer_bytes((ROOT / "optimizer.safetensors").read_bytes())
     cfg = {
         **FULL,
@@ -75,7 +75,7 @@ def main():
         else:
             raise AssertionError("Truncated input accepted")
     print(
-        "Five distinct shards, 40960 disjoint targets of length 128, matching assignments and exact transport."
+        "15 distinct shards, 122880 disjoint target windows of length 128, matching assignments and exact transport."
     )
 
 

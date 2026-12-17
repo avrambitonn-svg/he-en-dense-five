@@ -32,7 +32,7 @@ from fiveio import (
     CACHE,
     MODEL_SIZE,
     PARENT_STEP,
-    ROUND_ID,
+    round_id,
     read,
     check,
     spec,
@@ -45,7 +45,7 @@ def worker_id(name):
     roster = read(ROOT / "workers.json")["workers"]
     if name in roster:
         return int(roster[name]["id"])
-    if name in ("1", "2", "3", "4", "5"):
+    if name in {str(role["id"]) for role in roster.values()}:
         return int(name)
     raise ValueError("Unknown worker. Use the exact assigned name or number.")
 
@@ -104,7 +104,7 @@ def step(net, opt, rows, index, layout, rate):
 def fresh(worker, parent, assignment, mode, threads):
     return dict(
         schema=1,
-        round=ROUND_ID,
+        round=round_id(worker),
         worker=worker,
         parent=parent["model_sha256"],
         shard=assignment["sha256"],
