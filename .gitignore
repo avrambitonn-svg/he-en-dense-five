@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+cache/
+work/
+outputs/
+*.partial
+*.log
+*.zst
+*.zip
+*.tmp
+.DS_Store
