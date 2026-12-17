@@ -1,0 +1,82 @@
+{
+  "batch_shape": [
+    8,
+    129
+  ],
+  "distinct_target_windows": 40960,
+  "epoch": "book-five-v1",
+  "language_order": [
+    "en",
+    "he"
+  ],
+  "learning_rate": 6e-05,
+  "model_sha256": "93e0799edab5ba5392c49f6a6bb12010c55e84e222807fdde853f5edcc873dee",
+  "parent_sha256": "b385c4bda7b6d2df5c4a9c68a9899ac13d3af3fed6fcdd747c3fe5f2728a3d18",
+  "rows_per_step": 8,
+  "schema": 1,
+  "step": 866,
+  "targets_per_row": 128,
+  "tokenizer_sha256": "3fd895fbb7a03504f4b0db7d42bf78ca84d4001d1af44bfc7b8626141f679efc",
+  "workers": {
+    "1": {
+      "block": 9,
+      "book_targets": 753664,
+      "bytes": 4227160,
+      "credits_sha256": "0be2924570e667679ac62cede1661d970350d64ce01d51cb5eb1af464ab863d1",
+      "name": "w1.safetensors",
+      "sha256": "1e1a4642c98797551724d3bfea639dce5bf0830d4dbfc1892be140d997cd0d41",
+      "steps": 1024,
+      "target_digest": "853d0849286019eb2ae0a39c2c7c10f9f22dcb17af25b97a9831d5f82dc52c47",
+      "targets": 1048576,
+      "worker": 1
+    },
+    "2": {
+      "block": 12,
+      "book_targets": 753664,
+      "bytes": 4227160,
+      "credits_sha256": "d8a316f50f3188bf3c2ca11216c5acee0573392abc85146d395a34a211f0752d",
+      "name": "w2.safetensors",
+      "sha256": "ecc73213ea2865c94fd01ae747d256f28feadf038ac1d7f5cbfc41ecca0b8591",
+      "steps": 1024,
+      "target_digest": "d13c36bef5ed7486c5b0b6e406739d27743321f27c2d0dbab45d8a86d354cf6c",
+      "targets": 1048576,
+      "worker": 2
+    },
+    "3": {
+      "block": 13,
+      "book_targets": 753664,
+      "bytes": 4227160,
+      "credits_sha256": "81842a1961cc398c200e379254d1f5a0752e3c4e586130a050fb90e883ba21d8",
+      "name": "w3.safetensors",
+      "sha256": "2376634f1f3313b444f1f4ae7275a614542209613754f6d7dbfa910dcd451f7a",
+      "steps": 1024,
+      "target_digest": "0d5be5c9a6b401cdcb888afd2e8dfc0014df1fed73704376177cf7dd9d62e6c2",
+      "targets": 1048576,
+      "worker": 3
+    },
+    "4": {
+      "block": 14,
+      "book_targets": 753664,
+      "bytes": 4227160,
+      "credits_sha256": "750d01f177ae41a4e34f604951727da749b9421ffc910281d9e2edb583c9fe7f",
+      "name": "w4.safetensors",
+      "sha256": "6f94edfd02c3603ee7280fcd1838d6b69f668756ccc76ed227903494d9cbe4ea",
+      "steps": 1024,
+      "target_digest": "cb9d5f24ab66a906d69cd40f73aa8e58f8b178d2438509b3ac326c5032bbbad5",
+      "targets": 1048576,
+      "worker": 4
+    },
+    "5": {
+      "block": 15,
+      "book_targets": 753664,
+      "bytes": 4227160,
+      "credits_sha256": "7b88db43e690804d4c0607ed4f6001ecefbaba5a49649cf34183d3709819e55a",
+      "name": "w5.safetensors",
+      "sha256": "abd7a32b2aca2a9d2719a6d8983185af8879aa0f9c851d7da0259e9cd7e2764e",
+      "steps": 1024,
+      "target_digest": "5970979e4b094d1e9a4fd1ae4136035340c67875d41172311563dc6fb17b5178",
+      "targets": 1048576,
+      "worker": 5
+    }
+  }
+}

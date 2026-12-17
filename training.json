@@ -1,0 +1,28 @@
+{
+  "step": 866,
+  "score": 2.6206168377481465,
+  "threads": 4,
+  "vocab_sha256": "3fd895fbb7a03504f4b0db7d42bf78ca84d4001d1af44bfc7b8626141f679efc",
+  "peak_lr": 6e-05,
+  "seed": 901771,
+  "update": "native-v1",
+  "base_step": 136,
+  "stream_offset": 730,
+  "targets_per_update": 1024,
+  "trained_positions": 880640,
+  "source_sha256": "cb4a483db7d928cbe5046e70d0b9a5eb3bac8305d8c2f91a5866796bab08813e",
+  "prose": 0,
+  "parent": "b4c651af01a79bb9df3a35cdd873a94b8f062a49677cb5b7b340f7b4ec11b5c0",
+  "cfg": {
+    "vocab": 151936,
+    "d": 1536,
+    "layers": 28,
+    "heads": 12,
+    "kv": 2,
+    "inner": 8960,
+    "theta": 1000000,
+    "eps": 1e-06
+  },
+  "optimizer_seed": 366131,
+  "chunk": 524288
+}

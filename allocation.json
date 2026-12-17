@@ -1,0 +1,8603 @@
+{
+  "schema": 1,
+  "total_goal": 212000000000,
+  "assigned": 5000000000,
+  "allocations": {
+    "w1": 1000000000,
+    "w2": 1000000000,
+    "w3": 1000000000,
+    "w4": 1000000000,
+    "w5": 1000000000
+  },
+  "unit": "Full-network supervised target tokens. One token per loss position.",
+  "ready_per_worker": 1048576,
+  "unprepared_per_worker": 998951424,
+  "schedule_per_worker": [
+    {
+      "start": 0,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 998951424
+    },
+    {
+      "start": 1048576,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 997902848
+    },
+    {
+      "start": 2097152,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 996854272
+    },
+    {
+      "start": 3145728,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 995805696
+    },
+    {
+      "start": 4194304,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 994757120
+    },
+    {
+      "start": 5242880,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 993708544
+    },
+    {
+      "start": 6291456,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 992659968
+    },
+    {
+      "start": 7340032,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 991611392
+    },
+    {
+      "start": 8388608,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 990562816
+    },
+    {
+      "start": 9437184,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 989514240
+    },
+    {
+      "start": 10485760,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 988465664
+    },
+    {
+      "start": 11534336,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 987417088
+    },
+    {
+      "start": 12582912,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 986368512
+    },
+    {
+      "start": 13631488,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 985319936
+    },
+    {
+      "start": 14680064,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 984271360
+    },
+    {
+      "start": 15728640,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 983222784
+    },
+    {
+      "start": 16777216,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 982174208
+    },
+    {
+      "start": 17825792,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 981125632
+    },
+    {
+      "start": 18874368,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 980077056
+    },
+    {
+      "start": 19922944,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 979028480
+    },
+    {
+      "start": 20971520,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 977979904
+    },
+    {
+      "start": 22020096,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 976931328
+    },
+    {
+      "start": 23068672,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 975882752
+    },
+    {
+      "start": 24117248,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 974834176
+    },
+    {
+      "start": 25165824,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 973785600
+    },
+    {
+      "start": 26214400,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 972737024
+    },
+    {
+      "start": 27262976,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 971688448
+    },
+    {
+      "start": 28311552,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 970639872
+    },
+    {
+      "start": 29360128,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 969591296
+    },
+    {
+      "start": 30408704,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 968542720
+    },
+    {
+      "start": 31457280,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 967494144
+    },
+    {
+      "start": 32505856,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 966445568
+    },
+    {
+      "start": 33554432,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 965396992
+    },
+    {
+      "start": 34603008,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 964348416
+    },
+    {
+      "start": 35651584,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 963299840
+    },
+    {
+      "start": 36700160,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 962251264
+    },
+    {
+      "start": 37748736,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 961202688
+    },
+    {
+      "start": 38797312,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 960154112
+    },
+    {
+      "start": 39845888,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 959105536
+    },
+    {
+      "start": 40894464,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 958056960
+    },
+    {
+      "start": 41943040,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 957008384
+    },
+    {
+      "start": 42991616,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 955959808
+    },
+    {
+      "start": 44040192,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 954911232
+    },
+    {
+      "start": 45088768,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 953862656
+    },
+    {
+      "start": 46137344,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 952814080
+    },
+    {
+      "start": 47185920,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 951765504
+    },
+    {
+      "start": 48234496,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 950716928
+    },
+    {
+      "start": 49283072,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 949668352
+    },
+    {
+      "start": 50331648,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 948619776
+    },
+    {
+      "start": 51380224,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 947571200
+    },
+    {
+      "start": 52428800,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 946522624
+    },
+    {
+      "start": 53477376,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 945474048
+    },
+    {
+      "start": 54525952,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 944425472
+    },
+    {
+      "start": 55574528,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 943376896
+    },
+    {
+      "start": 56623104,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 942328320
+    },
+    {
+      "start": 57671680,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 941279744
+    },
+    {
+      "start": 58720256,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 940231168
+    },
+    {
+      "start": 59768832,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 939182592
+    },
+    {
+      "start": 60817408,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 938134016
+    },
+    {
+      "start": 61865984,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 937085440
+    },
+    {
+      "start": 62914560,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 936036864
+    },
+    {
+      "start": 63963136,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 934988288
+    },
+    {
+      "start": 65011712,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 933939712
+    },
+    {
+      "start": 66060288,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 932891136
+    },
+    {
+      "start": 67108864,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 931842560
+    },
+    {
+      "start": 68157440,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 930793984
+    },
+    {
+      "start": 69206016,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 929745408
+    },
+    {
+      "start": 70254592,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 928696832
+    },
+    {
+      "start": 71303168,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 927648256
+    },
+    {
+      "start": 72351744,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 926599680
+    },
+    {
+      "start": 73400320,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 925551104
+    },
+    {
+      "start": 74448896,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 924502528
+    },
+    {
+      "start": 75497472,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 923453952
+    },
+    {
+      "start": 76546048,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 922405376
+    },
+    {
+      "start": 77594624,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 921356800
+    },
+    {
+      "start": 78643200,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 920308224
+    },
+    {
+      "start": 79691776,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 919259648
+    },
+    {
+      "start": 80740352,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 918211072
+    },
+    {
+      "start": 81788928,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 917162496
+    },
+    {
+      "start": 82837504,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 916113920
+    },
+    {
+      "start": 83886080,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 915065344
+    },
+    {
+      "start": 84934656,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 914016768
+    },
+    {
+      "start": 85983232,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 912968192
+    },
+    {
+      "start": 87031808,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 911919616
+    },
+    {
+      "start": 88080384,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 910871040
+    },
+    {
+      "start": 89128960,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 909822464
+    },
+    {
+      "start": 90177536,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 908773888
+    },
+    {
+      "start": 91226112,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 907725312
+    },
+    {
+      "start": 92274688,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 906676736
+    },
+    {
+      "start": 93323264,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 905628160
+    },
+    {
+      "start": 94371840,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 904579584
+    },
+    {
+      "start": 95420416,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 903531008
+    },
+    {
+      "start": 96468992,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 902482432
+    },
+    {
+      "start": 97517568,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 901433856
+    },
+    {
+      "start": 98566144,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 900385280
+    },
+    {
+      "start": 99614720,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 899336704
+    },
+    {
+      "start": 100663296,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 898288128
+    },
+    {
+      "start": 101711872,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 897239552
+    },
+    {
+      "start": 102760448,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 896190976
+    },
+    {
+      "start": 103809024,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 895142400
+    },
+    {
+      "start": 104857600,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 894093824
+    },
+    {
+      "start": 105906176,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 893045248
+    },
+    {
+      "start": 106954752,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 891996672
+    },
+    {
+      "start": 108003328,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 890948096
+    },
+    {
+      "start": 109051904,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 889899520
+    },
+    {
+      "start": 110100480,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 888850944
+    },
+    {
+      "start": 111149056,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 887802368
+    },
+    {
+      "start": 112197632,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 886753792
+    },
+    {
+      "start": 113246208,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 885705216
+    },
+    {
+      "start": 114294784,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 884656640
+    },
+    {
+      "start": 115343360,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 883608064
+    },
+    {
+      "start": 116391936,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 882559488
+    },
+    {
+      "start": 117440512,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 881510912
+    },
+    {
+      "start": 118489088,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 880462336
+    },
+    {
+      "start": 119537664,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 879413760
+    },
+    {
+      "start": 120586240,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 878365184
+    },
+    {
+      "start": 121634816,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 877316608
+    },
+    {
+      "start": 122683392,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 876268032
+    },
+    {
+      "start": 123731968,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 875219456
+    },
+    {
+      "start": 124780544,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 874170880
+    },
+    {
+      "start": 125829120,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 873122304
+    },
+    {
+      "start": 126877696,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 872073728
+    },
+    {
+      "start": 127926272,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 871025152
+    },
+    {
+      "start": 128974848,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 869976576
+    },
+    {
+      "start": 130023424,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 868928000
+    },
+    {
+      "start": 131072000,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 867879424
+    },
+    {
+      "start": 132120576,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 866830848
+    },
+    {
+      "start": 133169152,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 865782272
+    },
+    {
+      "start": 134217728,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 864733696
+    },
+    {
+      "start": 135266304,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 863685120
+    },
+    {
+      "start": 136314880,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 862636544
+    },
+    {
+      "start": 137363456,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 861587968
+    },
+    {
+      "start": 138412032,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 860539392
+    },
+    {
+      "start": 139460608,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 859490816
+    },
+    {
+      "start": 140509184,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 858442240
+    },
+    {
+      "start": 141557760,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 857393664
+    },
+    {
+      "start": 142606336,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 856345088
+    },
+    {
+      "start": 143654912,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 855296512
+    },
+    {
+      "start": 144703488,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 854247936
+    },
+    {
+      "start": 145752064,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 853199360
+    },
+    {
+      "start": 146800640,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 852150784
+    },
+    {
+      "start": 147849216,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 851102208
+    },
+    {
+      "start": 148897792,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 850053632
+    },
+    {
+      "start": 149946368,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 849005056
+    },
+    {
+      "start": 150994944,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 847956480
+    },
+    {
+      "start": 152043520,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 846907904
+    },
+    {
+      "start": 153092096,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 845859328
+    },
+    {
+      "start": 154140672,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 844810752
+    },
+    {
+      "start": 155189248,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 843762176
+    },
+    {
+      "start": 156237824,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 842713600
+    },
+    {
+      "start": 157286400,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 841665024
+    },
+    {
+      "start": 158334976,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 840616448
+    },
+    {
+      "start": 159383552,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 839567872
+    },
+    {
+      "start": 160432128,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 838519296
+    },
+    {
+      "start": 161480704,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 837470720
+    },
+    {
+      "start": 162529280,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 836422144
+    },
+    {
+      "start": 163577856,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 835373568
+    },
+    {
+      "start": 164626432,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 834324992
+    },
+    {
+      "start": 165675008,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 833276416
+    },
+    {
+      "start": 166723584,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 832227840
+    },
+    {
+      "start": 167772160,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 831179264
+    },
+    {
+      "start": 168820736,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 830130688
+    },
+    {
+      "start": 169869312,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 829082112
+    },
+    {
+      "start": 170917888,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 828033536
+    },
+    {
+      "start": 171966464,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 826984960
+    },
+    {
+      "start": 173015040,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 825936384
+    },
+    {
+      "start": 174063616,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 824887808
+    },
+    {
+      "start": 175112192,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 823839232
+    },
+    {
+      "start": 176160768,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 822790656
+    },
+    {
+      "start": 177209344,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 821742080
+    },
+    {
+      "start": 178257920,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 820693504
+    },
+    {
+      "start": 179306496,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 819644928
+    },
+    {
+      "start": 180355072,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 818596352
+    },
+    {
+      "start": 181403648,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 817547776
+    },
+    {
+      "start": 182452224,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 816499200
+    },
+    {
+      "start": 183500800,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 815450624
+    },
+    {
+      "start": 184549376,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 814402048
+    },
+    {
+      "start": 185597952,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 813353472
+    },
+    {
+      "start": 186646528,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 812304896
+    },
+    {
+      "start": 187695104,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 811256320
+    },
+    {
+      "start": 188743680,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 810207744
+    },
+    {
+      "start": 189792256,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 809159168
+    },
+    {
+      "start": 190840832,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 808110592
+    },
+    {
+      "start": 191889408,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 807062016
+    },
+    {
+      "start": 192937984,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 806013440
+    },
+    {
+      "start": 193986560,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 804964864
+    },
+    {
+      "start": 195035136,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 803916288
+    },
+    {
+      "start": 196083712,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 802867712
+    },
+    {
+      "start": 197132288,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 801819136
+    },
+    {
+      "start": 198180864,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 800770560
+    },
+    {
+      "start": 199229440,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 799721984
+    },
+    {
+      "start": 200278016,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 798673408
+    },
+    {
+      "start": 201326592,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 797624832
+    },
+    {
+      "start": 202375168,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 796576256
+    },
+    {
+      "start": 203423744,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 795527680
+    },
+    {
+      "start": 204472320,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 794479104
+    },
+    {
+      "start": 205520896,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 793430528
+    },
+    {
+      "start": 206569472,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 792381952
+    },
+    {
+      "start": 207618048,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 791333376
+    },
+    {
+      "start": 208666624,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 790284800
+    },
+    {
+      "start": 209715200,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 789236224
+    },
+    {
+      "start": 210763776,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 788187648
+    },
+    {
+      "start": 211812352,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 787139072
+    },
+    {
+      "start": 212860928,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 786090496
+    },
+    {
+      "start": 213909504,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 785041920
+    },
+    {
+      "start": 214958080,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 783993344
+    },
+    {
+      "start": 216006656,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 782944768
+    },
+    {
+      "start": 217055232,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 781896192
+    },
+    {
+      "start": 218103808,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 780847616
+    },
+    {
+      "start": 219152384,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 779799040
+    },
+    {
+      "start": 220200960,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 778750464
+    },
+    {
+      "start": 221249536,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 777701888
+    },
+    {
+      "start": 222298112,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 776653312
+    },
+    {
+      "start": 223346688,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 775604736
+    },
+    {
+      "start": 224395264,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 774556160
+    },
+    {
+      "start": 225443840,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 773507584
+    },
+    {
+      "start": 226492416,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 772459008
+    },
+    {
+      "start": 227540992,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 771410432
+    },
+    {
+      "start": 228589568,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 770361856
+    },
+    {
+      "start": 229638144,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 769313280
+    },
+    {
+      "start": 230686720,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 768264704
+    },
+    {
+      "start": 231735296,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 767216128
+    },
+    {
+      "start": 232783872,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 766167552
+    },
+    {
+      "start": 233832448,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 765118976
+    },
+    {
+      "start": 234881024,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 764070400
+    },
+    {
+      "start": 235929600,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 763021824
+    },
+    {
+      "start": 236978176,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 761973248
+    },
+    {
+      "start": 238026752,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 760924672
+    },
+    {
+      "start": 239075328,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 759876096
+    },
+    {
+      "start": 240123904,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 758827520
+    },
+    {
+      "start": 241172480,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 757778944
+    },
+    {
+      "start": 242221056,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 756730368
+    },
+    {
+      "start": 243269632,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 755681792
+    },
+    {
+      "start": 244318208,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 754633216
+    },
+    {
+      "start": 245366784,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 753584640
+    },
+    {
+      "start": 246415360,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 752536064
+    },
+    {
+      "start": 247463936,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 751487488
+    },
+    {
+      "start": 248512512,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 750438912
+    },
+    {
+      "start": 249561088,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 749390336
+    },
+    {
+      "start": 250609664,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 748341760
+    },
+    {
+      "start": 251658240,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 747293184
+    },
+    {
+      "start": 252706816,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 746244608
+    },
+    {
+      "start": 253755392,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 745196032
+    },
+    {
+      "start": 254803968,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 744147456
+    },
+    {
+      "start": 255852544,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 743098880
+    },
+    {
+      "start": 256901120,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 742050304
+    },
+    {
+      "start": 257949696,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 741001728
+    },
+    {
+      "start": 258998272,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 739953152
+    },
+    {
+      "start": 260046848,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 738904576
+    },
+    {
+      "start": 261095424,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 737856000
+    },
+    {
+      "start": 262144000,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 736807424
+    },
+    {
+      "start": 263192576,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 735758848
+    },
+    {
+      "start": 264241152,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 734710272
+    },
+    {
+      "start": 265289728,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 733661696
+    },
+    {
+      "start": 266338304,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 732613120
+    },
+    {
+      "start": 267386880,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 731564544
+    },
+    {
+      "start": 268435456,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 730515968
+    },
+    {
+      "start": 269484032,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 729467392
+    },
+    {
+      "start": 270532608,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 728418816
+    },
+    {
+      "start": 271581184,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 727370240
+    },
+    {
+      "start": 272629760,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 726321664
+    },
+    {
+      "start": 273678336,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 725273088
+    },
+    {
+      "start": 274726912,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 724224512
+    },
+    {
+      "start": 275775488,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 723175936
+    },
+    {
+      "start": 276824064,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 722127360
+    },
+    {
+      "start": 277872640,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 721078784
+    },
+    {
+      "start": 278921216,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 720030208
+    },
+    {
+      "start": 279969792,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 718981632
+    },
+    {
+      "start": 281018368,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 717933056
+    },
+    {
+      "start": 282066944,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 716884480
+    },
+    {
+      "start": 283115520,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 715835904
+    },
+    {
+      "start": 284164096,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 714787328
+    },
+    {
+      "start": 285212672,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 713738752
+    },
+    {
+      "start": 286261248,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 712690176
+    },
+    {
+      "start": 287309824,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 711641600
+    },
+    {
+      "start": 288358400,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 710593024
+    },
+    {
+      "start": 289406976,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 709544448
+    },
+    {
+      "start": 290455552,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 708495872
+    },
+    {
+      "start": 291504128,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 707447296
+    },
+    {
+      "start": 292552704,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 706398720
+    },
+    {
+      "start": 293601280,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 705350144
+    },
+    {
+      "start": 294649856,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 704301568
+    },
+    {
+      "start": 295698432,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 703252992
+    },
+    {
+      "start": 296747008,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 702204416
+    },
+    {
+      "start": 297795584,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 701155840
+    },
+    {
+      "start": 298844160,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 700107264
+    },
+    {
+      "start": 299892736,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 699058688
+    },
+    {
+      "start": 300941312,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 698010112
+    },
+    {
+      "start": 301989888,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 696961536
+    },
+    {
+      "start": 303038464,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 695912960
+    },
+    {
+      "start": 304087040,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 694864384
+    },
+    {
+      "start": 305135616,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 693815808
+    },
+    {
+      "start": 306184192,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 692767232
+    },
+    {
+      "start": 307232768,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 691718656
+    },
+    {
+      "start": 308281344,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 690670080
+    },
+    {
+      "start": 309329920,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 689621504
+    },
+    {
+      "start": 310378496,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 688572928
+    },
+    {
+      "start": 311427072,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 687524352
+    },
+    {
+      "start": 312475648,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 686475776
+    },
+    {
+      "start": 313524224,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 685427200
+    },
+    {
+      "start": 314572800,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 684378624
+    },
+    {
+      "start": 315621376,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 683330048
+    },
+    {
+      "start": 316669952,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 682281472
+    },
+    {
+      "start": 317718528,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 681232896
+    },
+    {
+      "start": 318767104,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 680184320
+    },
+    {
+      "start": 319815680,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 679135744
+    },
+    {
+      "start": 320864256,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 678087168
+    },
+    {
+      "start": 321912832,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 677038592
+    },
+    {
+      "start": 322961408,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 675990016
+    },
+    {
+      "start": 324009984,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 674941440
+    },
+    {
+      "start": 325058560,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 673892864
+    },
+    {
+      "start": 326107136,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 672844288
+    },
+    {
+      "start": 327155712,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 671795712
+    },
+    {
+      "start": 328204288,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 670747136
+    },
+    {
+      "start": 329252864,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 669698560
+    },
+    {
+      "start": 330301440,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 668649984
+    },
+    {
+      "start": 331350016,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 667601408
+    },
+    {
+      "start": 332398592,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 666552832
+    },
+    {
+      "start": 333447168,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 665504256
+    },
+    {
+      "start": 334495744,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 664455680
+    },
+    {
+      "start": 335544320,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 663407104
+    },
+    {
+      "start": 336592896,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 662358528
+    },
+    {
+      "start": 337641472,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 661309952
+    },
+    {
+      "start": 338690048,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 660261376
+    },
+    {
+      "start": 339738624,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 659212800
+    },
+    {
+      "start": 340787200,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 658164224
+    },
+    {
+      "start": 341835776,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 657115648
+    },
+    {
+      "start": 342884352,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 656067072
+    },
+    {
+      "start": 343932928,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 655018496
+    },
+    {
+      "start": 344981504,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 653969920
+    },
+    {
+      "start": 346030080,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 652921344
+    },
+    {
+      "start": 347078656,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 651872768
+    },
+    {
+      "start": 348127232,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 650824192
+    },
+    {
+      "start": 349175808,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 649775616
+    },
+    {
+      "start": 350224384,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 648727040
+    },
+    {
+      "start": 351272960,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 647678464
+    },
+    {
+      "start": 352321536,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 646629888
+    },
+    {
+      "start": 353370112,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 645581312
+    },
+    {
+      "start": 354418688,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 644532736
+    },
+    {
+      "start": 355467264,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 643484160
+    },
+    {
+      "start": 356515840,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 642435584
+    },
+    {
+      "start": 357564416,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 641387008
+    },
+    {
+      "start": 358612992,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 640338432
+    },
+    {
+      "start": 359661568,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 639289856
+    },
+    {
+      "start": 360710144,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 638241280
+    },
+    {
+      "start": 361758720,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 637192704
+    },
+    {
+      "start": 362807296,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 636144128
+    },
+    {
+      "start": 363855872,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 635095552
+    },
+    {
+      "start": 364904448,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 634046976
+    },
+    {
+      "start": 365953024,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 632998400
+    },
+    {
+      "start": 367001600,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 631949824
+    },
+    {
+      "start": 368050176,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 630901248
+    },
+    {
+      "start": 369098752,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 629852672
+    },
+    {
+      "start": 370147328,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 628804096
+    },
+    {
+      "start": 371195904,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 627755520
+    },
+    {
+      "start": 372244480,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 626706944
+    },
+    {
+      "start": 373293056,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 625658368
+    },
+    {
+      "start": 374341632,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 624609792
+    },
+    {
+      "start": 375390208,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 623561216
+    },
+    {
+      "start": 376438784,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 622512640
+    },
+    {
+      "start": 377487360,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 621464064
+    },
+    {
+      "start": 378535936,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 620415488
+    },
+    {
+      "start": 379584512,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 619366912
+    },
+    {
+      "start": 380633088,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 618318336
+    },
+    {
+      "start": 381681664,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 617269760
+    },
+    {
+      "start": 382730240,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 616221184
+    },
+    {
+      "start": 383778816,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 615172608
+    },
+    {
+      "start": 384827392,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 614124032
+    },
+    {
+      "start": 385875968,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 613075456
+    },
+    {
+      "start": 386924544,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 612026880
+    },
+    {
+      "start": 387973120,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 610978304
+    },
+    {
+      "start": 389021696,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 609929728
+    },
+    {
+      "start": 390070272,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 608881152
+    },
+    {
+      "start": 391118848,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 607832576
+    },
+    {
+      "start": 392167424,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 606784000
+    },
+    {
+      "start": 393216000,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 605735424
+    },
+    {
+      "start": 394264576,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 604686848
+    },
+    {
+      "start": 395313152,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 603638272
+    },
+    {
+      "start": 396361728,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 602589696
+    },
+    {
+      "start": 397410304,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 601541120
+    },
+    {
+      "start": 398458880,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 600492544
+    },
+    {
+      "start": 399507456,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 599443968
+    },
+    {
+      "start": 400556032,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 598395392
+    },
+    {
+      "start": 401604608,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 597346816
+    },
+    {
+      "start": 402653184,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 596298240
+    },
+    {
+      "start": 403701760,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 595249664
+    },
+    {
+      "start": 404750336,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 594201088
+    },
+    {
+      "start": 405798912,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 593152512
+    },
+    {
+      "start": 406847488,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 592103936
+    },
+    {
+      "start": 407896064,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 591055360
+    },
+    {
+      "start": 408944640,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 590006784
+    },
+    {
+      "start": 409993216,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 588958208
+    },
+    {
+      "start": 411041792,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 587909632
+    },
+    {
+      "start": 412090368,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 586861056
+    },
+    {
+      "start": 413138944,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 585812480
+    },
+    {
+      "start": 414187520,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 584763904
+    },
+    {
+      "start": 415236096,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 583715328
+    },
+    {
+      "start": 416284672,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 582666752
+    },
+    {
+      "start": 417333248,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 581618176
+    },
+    {
+      "start": 418381824,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 580569600
+    },
+    {
+      "start": 419430400,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 579521024
+    },
+    {
+      "start": 420478976,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 578472448
+    },
+    {
+      "start": 421527552,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 577423872
+    },
+    {
+      "start": 422576128,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 576375296
+    },
+    {
+      "start": 423624704,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 575326720
+    },
+    {
+      "start": 424673280,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 574278144
+    },
+    {
+      "start": 425721856,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 573229568
+    },
+    {
+      "start": 426770432,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 572180992
+    },
+    {
+      "start": 427819008,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 571132416
+    },
+    {
+      "start": 428867584,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 570083840
+    },
+    {
+      "start": 429916160,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 569035264
+    },
+    {
+      "start": 430964736,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 567986688
+    },
+    {
+      "start": 432013312,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 566938112
+    },
+    {
+      "start": 433061888,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 565889536
+    },
+    {
+      "start": 434110464,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 564840960
+    },
+    {
+      "start": 435159040,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 563792384
+    },
+    {
+      "start": 436207616,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 562743808
+    },
+    {
+      "start": 437256192,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 561695232
+    },
+    {
+      "start": 438304768,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 560646656
+    },
+    {
+      "start": 439353344,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 559598080
+    },
+    {
+      "start": 440401920,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 558549504
+    },
+    {
+      "start": 441450496,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 557500928
+    },
+    {
+      "start": 442499072,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 556452352
+    },
+    {
+      "start": 443547648,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 555403776
+    },
+    {
+      "start": 444596224,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 554355200
+    },
+    {
+      "start": 445644800,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 553306624
+    },
+    {
+      "start": 446693376,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 552258048
+    },
+    {
+      "start": 447741952,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 551209472
+    },
+    {
+      "start": 448790528,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 550160896
+    },
+    {
+      "start": 449839104,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 549112320
+    },
+    {
+      "start": 450887680,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 548063744
+    },
+    {
+      "start": 451936256,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 547015168
+    },
+    {
+      "start": 452984832,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 545966592
+    },
+    {
+      "start": 454033408,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 544918016
+    },
+    {
+      "start": 455081984,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 543869440
+    },
+    {
+      "start": 456130560,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 542820864
+    },
+    {
+      "start": 457179136,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 541772288
+    },
+    {
+      "start": 458227712,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 540723712
+    },
+    {
+      "start": 459276288,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 539675136
+    },
+    {
+      "start": 460324864,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 538626560
+    },
+    {
+      "start": 461373440,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 537577984
+    },
+    {
+      "start": 462422016,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 536529408
+    },
+    {
+      "start": 463470592,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 535480832
+    },
+    {
+      "start": 464519168,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 534432256
+    },
+    {
+      "start": 465567744,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 533383680
+    },
+    {
+      "start": 466616320,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 532335104
+    },
+    {
+      "start": 467664896,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 531286528
+    },
+    {
+      "start": 468713472,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 530237952
+    },
+    {
+      "start": 469762048,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 529189376
+    },
+    {
+      "start": 470810624,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 528140800
+    },
+    {
+      "start": 471859200,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 527092224
+    },
+    {
+      "start": 472907776,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 526043648
+    },
+    {
+      "start": 473956352,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 524995072
+    },
+    {
+      "start": 475004928,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 523946496
+    },
+    {
+      "start": 476053504,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 522897920
+    },
+    {
+      "start": 477102080,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 521849344
+    },
+    {
+      "start": 478150656,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 520800768
+    },
+    {
+      "start": 479199232,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 519752192
+    },
+    {
+      "start": 480247808,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 518703616
+    },
+    {
+      "start": 481296384,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 517655040
+    },
+    {
+      "start": 482344960,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 516606464
+    },
+    {
+      "start": 483393536,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 515557888
+    },
+    {
+      "start": 484442112,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 514509312
+    },
+    {
+      "start": 485490688,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 513460736
+    },
+    {
+      "start": 486539264,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 512412160
+    },
+    {
+      "start": 487587840,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 511363584
+    },
+    {
+      "start": 488636416,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 510315008
+    },
+    {
+      "start": 489684992,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 509266432
+    },
+    {
+      "start": 490733568,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 508217856
+    },
+    {
+      "start": 491782144,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 507169280
+    },
+    {
+      "start": 492830720,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 506120704
+    },
+    {
+      "start": 493879296,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 505072128
+    },
+    {
+      "start": 494927872,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 504023552
+    },
+    {
+      "start": 495976448,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 502974976
+    },
+    {
+      "start": 497025024,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 501926400
+    },
+    {
+      "start": 498073600,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 500877824
+    },
+    {
+      "start": 499122176,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 499829248
+    },
+    {
+      "start": 500170752,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 498780672
+    },
+    {
+      "start": 501219328,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 497732096
+    },
+    {
+      "start": 502267904,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 496683520
+    },
+    {
+      "start": 503316480,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 495634944
+    },
+    {
+      "start": 504365056,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 494586368
+    },
+    {
+      "start": 505413632,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 493537792
+    },
+    {
+      "start": 506462208,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 492489216
+    },
+    {
+      "start": 507510784,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 491440640
+    },
+    {
+      "start": 508559360,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 490392064
+    },
+    {
+      "start": 509607936,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 489343488
+    },
+    {
+      "start": 510656512,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 488294912
+    },
+    {
+      "start": 511705088,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 487246336
+    },
+    {
+      "start": 512753664,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 486197760
+    },
+    {
+      "start": 513802240,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 485149184
+    },
+    {
+      "start": 514850816,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 484100608
+    },
+    {
+      "start": 515899392,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 483052032
+    },
+    {
+      "start": 516947968,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 482003456
+    },
+    {
+      "start": 517996544,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 480954880
+    },
+    {
+      "start": 519045120,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 479906304
+    },
+    {
+      "start": 520093696,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 478857728
+    },
+    {
+      "start": 521142272,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 477809152
+    },
+    {
+      "start": 522190848,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 476760576
+    },
+    {
+      "start": 523239424,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 475712000
+    },
+    {
+      "start": 524288000,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 474663424
+    },
+    {
+      "start": 525336576,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 473614848
+    },
+    {
+      "start": 526385152,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 472566272
+    },
+    {
+      "start": 527433728,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 471517696
+    },
+    {
+      "start": 528482304,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 470469120
+    },
+    {
+      "start": 529530880,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 469420544
+    },
+    {
+      "start": 530579456,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 468371968
+    },
+    {
+      "start": 531628032,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 467323392
+    },
+    {
+      "start": 532676608,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 466274816
+    },
+    {
+      "start": 533725184,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 465226240
+    },
+    {
+      "start": 534773760,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 464177664
+    },
+    {
+      "start": 535822336,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 463129088
+    },
+    {
+      "start": 536870912,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 462080512
+    },
+    {
+      "start": 537919488,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 461031936
+    },
+    {
+      "start": 538968064,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 459983360
+    },
+    {
+      "start": 540016640,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 458934784
+    },
+    {
+      "start": 541065216,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 457886208
+    },
+    {
+      "start": 542113792,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 456837632
+    },
+    {
+      "start": 543162368,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 455789056
+    },
+    {
+      "start": 544210944,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 454740480
+    },
+    {
+      "start": 545259520,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 453691904
+    },
+    {
+      "start": 546308096,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 452643328
+    },
+    {
+      "start": 547356672,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 451594752
+    },
+    {
+      "start": 548405248,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 450546176
+    },
+    {
+      "start": 549453824,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 449497600
+    },
+    {
+      "start": 550502400,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 448449024
+    },
+    {
+      "start": 551550976,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 447400448
+    },
+    {
+      "start": 552599552,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 446351872
+    },
+    {
+      "start": 553648128,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 445303296
+    },
+    {
+      "start": 554696704,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 444254720
+    },
+    {
+      "start": 555745280,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 443206144
+    },
+    {
+      "start": 556793856,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 442157568
+    },
+    {
+      "start": 557842432,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 441108992
+    },
+    {
+      "start": 558891008,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 440060416
+    },
+    {
+      "start": 559939584,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 439011840
+    },
+    {
+      "start": 560988160,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 437963264
+    },
+    {
+      "start": 562036736,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 436914688
+    },
+    {
+      "start": 563085312,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 435866112
+    },
+    {
+      "start": 564133888,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 434817536
+    },
+    {
+      "start": 565182464,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 433768960
+    },
+    {
+      "start": 566231040,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 432720384
+    },
+    {
+      "start": 567279616,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 431671808
+    },
+    {
+      "start": 568328192,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 430623232
+    },
+    {
+      "start": 569376768,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 429574656
+    },
+    {
+      "start": 570425344,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 428526080
+    },
+    {
+      "start": 571473920,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 427477504
+    },
+    {
+      "start": 572522496,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 426428928
+    },
+    {
+      "start": 573571072,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 425380352
+    },
+    {
+      "start": 574619648,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 424331776
+    },
+    {
+      "start": 575668224,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 423283200
+    },
+    {
+      "start": 576716800,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 422234624
+    },
+    {
+      "start": 577765376,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 421186048
+    },
+    {
+      "start": 578813952,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 420137472
+    },
+    {
+      "start": 579862528,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 419088896
+    },
+    {
+      "start": 580911104,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 418040320
+    },
+    {
+      "start": 581959680,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 416991744
+    },
+    {
+      "start": 583008256,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 415943168
+    },
+    {
+      "start": 584056832,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 414894592
+    },
+    {
+      "start": 585105408,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 413846016
+    },
+    {
+      "start": 586153984,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 412797440
+    },
+    {
+      "start": 587202560,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 411748864
+    },
+    {
+      "start": 588251136,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 410700288
+    },
+    {
+      "start": 589299712,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 409651712
+    },
+    {
+      "start": 590348288,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 408603136
+    },
+    {
+      "start": 591396864,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 407554560
+    },
+    {
+      "start": 592445440,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 406505984
+    },
+    {
+      "start": 593494016,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 405457408
+    },
+    {
+      "start": 594542592,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 404408832
+    },
+    {
+      "start": 595591168,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 403360256
+    },
+    {
+      "start": 596639744,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 402311680
+    },
+    {
+      "start": 597688320,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 401263104
+    },
+    {
+      "start": 598736896,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 400214528
+    },
+    {
+      "start": 599785472,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 399165952
+    },
+    {
+      "start": 600834048,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 398117376
+    },
+    {
+      "start": 601882624,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 397068800
+    },
+    {
+      "start": 602931200,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 396020224
+    },
+    {
+      "start": 603979776,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 394971648
+    },
+    {
+      "start": 605028352,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 393923072
+    },
+    {
+      "start": 606076928,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 392874496
+    },
+    {
+      "start": 607125504,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 391825920
+    },
+    {
+      "start": 608174080,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 390777344
+    },
+    {
+      "start": 609222656,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 389728768
+    },
+    {
+      "start": 610271232,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 388680192
+    },
+    {
+      "start": 611319808,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 387631616
+    },
+    {
+      "start": 612368384,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 386583040
+    },
+    {
+      "start": 613416960,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 385534464
+    },
+    {
+      "start": 614465536,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 384485888
+    },
+    {
+      "start": 615514112,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 383437312
+    },
+    {
+      "start": 616562688,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 382388736
+    },
+    {
+      "start": 617611264,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 381340160
+    },
+    {
+      "start": 618659840,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 380291584
+    },
+    {
+      "start": 619708416,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 379243008
+    },
+    {
+      "start": 620756992,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 378194432
+    },
+    {
+      "start": 621805568,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 377145856
+    },
+    {
+      "start": 622854144,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 376097280
+    },
+    {
+      "start": 623902720,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 375048704
+    },
+    {
+      "start": 624951296,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 374000128
+    },
+    {
+      "start": 625999872,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 372951552
+    },
+    {
+      "start": 627048448,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 371902976
+    },
+    {
+      "start": 628097024,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 370854400
+    },
+    {
+      "start": 629145600,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 369805824
+    },
+    {
+      "start": 630194176,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 368757248
+    },
+    {
+      "start": 631242752,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 367708672
+    },
+    {
+      "start": 632291328,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 366660096
+    },
+    {
+      "start": 633339904,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 365611520
+    },
+    {
+      "start": 634388480,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 364562944
+    },
+    {
+      "start": 635437056,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 363514368
+    },
+    {
+      "start": 636485632,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 362465792
+    },
+    {
+      "start": 637534208,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 361417216
+    },
+    {
+      "start": 638582784,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 360368640
+    },
+    {
+      "start": 639631360,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 359320064
+    },
+    {
+      "start": 640679936,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 358271488
+    },
+    {
+      "start": 641728512,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 357222912
+    },
+    {
+      "start": 642777088,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 356174336
+    },
+    {
+      "start": 643825664,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 355125760
+    },
+    {
+      "start": 644874240,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 354077184
+    },
+    {
+      "start": 645922816,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 353028608
+    },
+    {
+      "start": 646971392,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 351980032
+    },
+    {
+      "start": 648019968,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 350931456
+    },
+    {
+      "start": 649068544,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 349882880
+    },
+    {
+      "start": 650117120,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 348834304
+    },
+    {
+      "start": 651165696,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 347785728
+    },
+    {
+      "start": 652214272,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 346737152
+    },
+    {
+      "start": 653262848,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 345688576
+    },
+    {
+      "start": 654311424,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 344640000
+    },
+    {
+      "start": 655360000,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 343591424
+    },
+    {
+      "start": 656408576,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 342542848
+    },
+    {
+      "start": 657457152,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 341494272
+    },
+    {
+      "start": 658505728,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 340445696
+    },
+    {
+      "start": 659554304,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 339397120
+    },
+    {
+      "start": 660602880,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 338348544
+    },
+    {
+      "start": 661651456,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 337299968
+    },
+    {
+      "start": 662700032,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 336251392
+    },
+    {
+      "start": 663748608,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 335202816
+    },
+    {
+      "start": 664797184,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 334154240
+    },
+    {
+      "start": 665845760,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 333105664
+    },
+    {
+      "start": 666894336,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 332057088
+    },
+    {
+      "start": 667942912,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 331008512
+    },
+    {
+      "start": 668991488,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 329959936
+    },
+    {
+      "start": 670040064,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 328911360
+    },
+    {
+      "start": 671088640,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 327862784
+    },
+    {
+      "start": 672137216,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 326814208
+    },
+    {
+      "start": 673185792,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 325765632
+    },
+    {
+      "start": 674234368,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 324717056
+    },
+    {
+      "start": 675282944,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 323668480
+    },
+    {
+      "start": 676331520,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 322619904
+    },
+    {
+      "start": 677380096,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 321571328
+    },
+    {
+      "start": 678428672,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 320522752
+    },
+    {
+      "start": 679477248,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 319474176
+    },
+    {
+      "start": 680525824,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 318425600
+    },
+    {
+      "start": 681574400,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 317377024
+    },
+    {
+      "start": 682622976,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 316328448
+    },
+    {
+      "start": 683671552,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 315279872
+    },
+    {
+      "start": 684720128,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 314231296
+    },
+    {
+      "start": 685768704,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 313182720
+    },
+    {
+      "start": 686817280,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 312134144
+    },
+    {
+      "start": 687865856,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 311085568
+    },
+    {
+      "start": 688914432,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 310036992
+    },
+    {
+      "start": 689963008,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 308988416
+    },
+    {
+      "start": 691011584,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 307939840
+    },
+    {
+      "start": 692060160,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 306891264
+    },
+    {
+      "start": 693108736,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 305842688
+    },
+    {
+      "start": 694157312,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 304794112
+    },
+    {
+      "start": 695205888,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 303745536
+    },
+    {
+      "start": 696254464,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 302696960
+    },
+    {
+      "start": 697303040,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 301648384
+    },
+    {
+      "start": 698351616,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 300599808
+    },
+    {
+      "start": 699400192,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 299551232
+    },
+    {
+      "start": 700448768,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 298502656
+    },
+    {
+      "start": 701497344,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 297454080
+    },
+    {
+      "start": 702545920,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 296405504
+    },
+    {
+      "start": 703594496,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 295356928
+    },
+    {
+      "start": 704643072,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 294308352
+    },
+    {
+      "start": 705691648,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 293259776
+    },
+    {
+      "start": 706740224,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 292211200
+    },
+    {
+      "start": 707788800,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 291162624
+    },
+    {
+      "start": 708837376,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 290114048
+    },
+    {
+      "start": 709885952,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 289065472
+    },
+    {
+      "start": 710934528,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 288016896
+    },
+    {
+      "start": 711983104,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 286968320
+    },
+    {
+      "start": 713031680,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 285919744
+    },
+    {
+      "start": 714080256,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 284871168
+    },
+    {
+      "start": 715128832,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 283822592
+    },
+    {
+      "start": 716177408,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 282774016
+    },
+    {
+      "start": 717225984,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 281725440
+    },
+    {
+      "start": 718274560,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 280676864
+    },
+    {
+      "start": 719323136,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 279628288
+    },
+    {
+      "start": 720371712,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 278579712
+    },
+    {
+      "start": 721420288,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 277531136
+    },
+    {
+      "start": 722468864,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 276482560
+    },
+    {
+      "start": 723517440,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 275433984
+    },
+    {
+      "start": 724566016,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 274385408
+    },
+    {
+      "start": 725614592,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 273336832
+    },
+    {
+      "start": 726663168,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 272288256
+    },
+    {
+      "start": 727711744,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 271239680
+    },
+    {
+      "start": 728760320,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 270191104
+    },
+    {
+      "start": 729808896,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 269142528
+    },
+    {
+      "start": 730857472,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 268093952
+    },
+    {
+      "start": 731906048,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 267045376
+    },
+    {
+      "start": 732954624,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 265996800
+    },
+    {
+      "start": 734003200,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 264948224
+    },
+    {
+      "start": 735051776,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 263899648
+    },
+    {
+      "start": 736100352,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 262851072
+    },
+    {
+      "start": 737148928,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 261802496
+    },
+    {
+      "start": 738197504,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 260753920
+    },
+    {
+      "start": 739246080,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 259705344
+    },
+    {
+      "start": 740294656,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 258656768
+    },
+    {
+      "start": 741343232,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 257608192
+    },
+    {
+      "start": 742391808,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 256559616
+    },
+    {
+      "start": 743440384,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 255511040
+    },
+    {
+      "start": 744488960,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 254462464
+    },
+    {
+      "start": 745537536,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 253413888
+    },
+    {
+      "start": 746586112,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 252365312
+    },
+    {
+      "start": 747634688,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 251316736
+    },
+    {
+      "start": 748683264,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 250268160
+    },
+    {
+      "start": 749731840,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 249219584
+    },
+    {
+      "start": 750780416,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 248171008
+    },
+    {
+      "start": 751828992,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 247122432
+    },
+    {
+      "start": 752877568,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 246073856
+    },
+    {
+      "start": 753926144,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 245025280
+    },
+    {
+      "start": 754974720,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 243976704
+    },
+    {
+      "start": 756023296,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 242928128
+    },
+    {
+      "start": 757071872,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 241879552
+    },
+    {
+      "start": 758120448,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 240830976
+    },
+    {
+      "start": 759169024,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 239782400
+    },
+    {
+      "start": 760217600,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 238733824
+    },
+    {
+      "start": 761266176,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 237685248
+    },
+    {
+      "start": 762314752,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 236636672
+    },
+    {
+      "start": 763363328,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 235588096
+    },
+    {
+      "start": 764411904,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 234539520
+    },
+    {
+      "start": 765460480,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 233490944
+    },
+    {
+      "start": 766509056,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 232442368
+    },
+    {
+      "start": 767557632,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 231393792
+    },
+    {
+      "start": 768606208,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 230345216
+    },
+    {
+      "start": 769654784,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 229296640
+    },
+    {
+      "start": 770703360,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 228248064
+    },
+    {
+      "start": 771751936,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 227199488
+    },
+    {
+      "start": 772800512,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 226150912
+    },
+    {
+      "start": 773849088,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 225102336
+    },
+    {
+      "start": 774897664,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 224053760
+    },
+    {
+      "start": 775946240,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 223005184
+    },
+    {
+      "start": 776994816,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 221956608
+    },
+    {
+      "start": 778043392,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 220908032
+    },
+    {
+      "start": 779091968,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 219859456
+    },
+    {
+      "start": 780140544,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 218810880
+    },
+    {
+      "start": 781189120,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 217762304
+    },
+    {
+      "start": 782237696,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 216713728
+    },
+    {
+      "start": 783286272,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 215665152
+    },
+    {
+      "start": 784334848,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 214616576
+    },
+    {
+      "start": 785383424,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 213568000
+    },
+    {
+      "start": 786432000,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 212519424
+    },
+    {
+      "start": 787480576,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 211470848
+    },
+    {
+      "start": 788529152,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 210422272
+    },
+    {
+      "start": 789577728,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 209373696
+    },
+    {
+      "start": 790626304,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 208325120
+    },
+    {
+      "start": 791674880,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 207276544
+    },
+    {
+      "start": 792723456,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 206227968
+    },
+    {
+      "start": 793772032,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 205179392
+    },
+    {
+      "start": 794820608,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 204130816
+    },
+    {
+      "start": 795869184,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 203082240
+    },
+    {
+      "start": 796917760,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 202033664
+    },
+    {
+      "start": 797966336,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 200985088
+    },
+    {
+      "start": 799014912,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 199936512
+    },
+    {
+      "start": 800063488,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 198887936
+    },
+    {
+      "start": 801112064,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 197839360
+    },
+    {
+      "start": 802160640,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 196790784
+    },
+    {
+      "start": 803209216,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 195742208
+    },
+    {
+      "start": 804257792,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 194693632
+    },
+    {
+      "start": 805306368,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 193645056
+    },
+    {
+      "start": 806354944,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 192596480
+    },
+    {
+      "start": 807403520,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 191547904
+    },
+    {
+      "start": 808452096,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 190499328
+    },
+    {
+      "start": 809500672,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 189450752
+    },
+    {
+      "start": 810549248,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 188402176
+    },
+    {
+      "start": 811597824,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 187353600
+    },
+    {
+      "start": 812646400,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 186305024
+    },
+    {
+      "start": 813694976,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 185256448
+    },
+    {
+      "start": 814743552,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 184207872
+    },
+    {
+      "start": 815792128,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 183159296
+    },
+    {
+      "start": 816840704,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 182110720
+    },
+    {
+      "start": 817889280,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 181062144
+    },
+    {
+      "start": 818937856,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 180013568
+    },
+    {
+      "start": 819986432,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 178964992
+    },
+    {
+      "start": 821035008,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 177916416
+    },
+    {
+      "start": 822083584,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 176867840
+    },
+    {
+      "start": 823132160,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 175819264
+    },
+    {
+      "start": 824180736,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 174770688
+    },
+    {
+      "start": 825229312,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 173722112
+    },
+    {
+      "start": 826277888,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 172673536
+    },
+    {
+      "start": 827326464,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 171624960
+    },
+    {
+      "start": 828375040,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 170576384
+    },
+    {
+      "start": 829423616,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 169527808
+    },
+    {
+      "start": 830472192,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 168479232
+    },
+    {
+      "start": 831520768,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 167430656
+    },
+    {
+      "start": 832569344,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 166382080
+    },
+    {
+      "start": 833617920,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 165333504
+    },
+    {
+      "start": 834666496,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 164284928
+    },
+    {
+      "start": 835715072,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 163236352
+    },
+    {
+      "start": 836763648,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 162187776
+    },
+    {
+      "start": 837812224,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 161139200
+    },
+    {
+      "start": 838860800,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 160090624
+    },
+    {
+      "start": 839909376,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 159042048
+    },
+    {
+      "start": 840957952,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 157993472
+    },
+    {
+      "start": 842006528,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 156944896
+    },
+    {
+      "start": 843055104,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 155896320
+    },
+    {
+      "start": 844103680,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 154847744
+    },
+    {
+      "start": 845152256,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 153799168
+    },
+    {
+      "start": 846200832,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 152750592
+    },
+    {
+      "start": 847249408,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 151702016
+    },
+    {
+      "start": 848297984,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 150653440
+    },
+    {
+      "start": 849346560,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 149604864
+    },
+    {
+      "start": 850395136,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 148556288
+    },
+    {
+      "start": 851443712,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 147507712
+    },
+    {
+      "start": 852492288,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 146459136
+    },
+    {
+      "start": 853540864,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 145410560
+    },
+    {
+      "start": 854589440,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 144361984
+    },
+    {
+      "start": 855638016,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 143313408
+    },
+    {
+      "start": 856686592,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 142264832
+    },
+    {
+      "start": 857735168,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 141216256
+    },
+    {
+      "start": 858783744,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 140167680
+    },
+    {
+      "start": 859832320,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 139119104
+    },
+    {
+      "start": 860880896,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 138070528
+    },
+    {
+      "start": 861929472,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 137021952
+    },
+    {
+      "start": 862978048,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 135973376
+    },
+    {
+      "start": 864026624,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 134924800
+    },
+    {
+      "start": 865075200,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 133876224
+    },
+    {
+      "start": 866123776,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 132827648
+    },
+    {
+      "start": 867172352,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 131779072
+    },
+    {
+      "start": 868220928,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 130730496
+    },
+    {
+      "start": 869269504,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 129681920
+    },
+    {
+      "start": 870318080,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 128633344
+    },
+    {
+      "start": 871366656,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 127584768
+    },
+    {
+      "start": 872415232,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 126536192
+    },
+    {
+      "start": 873463808,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 125487616
+    },
+    {
+      "start": 874512384,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 124439040
+    },
+    {
+      "start": 875560960,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 123390464
+    },
+    {
+      "start": 876609536,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 122341888
+    },
+    {
+      "start": 877658112,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 121293312
+    },
+    {
+      "start": 878706688,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 120244736
+    },
+    {
+      "start": 879755264,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 119196160
+    },
+    {
+      "start": 880803840,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 118147584
+    },
+    {
+      "start": 881852416,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 117099008
+    },
+    {
+      "start": 882900992,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 116050432
+    },
+    {
+      "start": 883949568,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 115001856
+    },
+    {
+      "start": 884998144,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 113953280
+    },
+    {
+      "start": 886046720,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 112904704
+    },
+    {
+      "start": 887095296,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 111856128
+    },
+    {
+      "start": 888143872,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 110807552
+    },
+    {
+      "start": 889192448,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 109758976
+    },
+    {
+      "start": 890241024,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 108710400
+    },
+    {
+      "start": 891289600,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 107661824
+    },
+    {
+      "start": 892338176,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 106613248
+    },
+    {
+      "start": 893386752,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 105564672
+    },
+    {
+      "start": 894435328,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 104516096
+    },
+    {
+      "start": 895483904,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 103467520
+    },
+    {
+      "start": 896532480,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 102418944
+    },
+    {
+      "start": 897581056,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 101370368
+    },
+    {
+      "start": 898629632,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 100321792
+    },
+    {
+      "start": 899678208,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 99273216
+    },
+    {
+      "start": 900726784,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 98224640
+    },
+    {
+      "start": 901775360,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 97176064
+    },
+    {
+      "start": 902823936,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 96127488
+    },
+    {
+      "start": 903872512,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 95078912
+    },
+    {
+      "start": 904921088,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 94030336
+    },
+    {
+      "start": 905969664,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 92981760
+    },
+    {
+      "start": 907018240,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 91933184
+    },
+    {
+      "start": 908066816,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 90884608
+    },
+    {
+      "start": 909115392,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 89836032
+    },
+    {
+      "start": 910163968,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 88787456
+    },
+    {
+      "start": 911212544,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 87738880
+    },
+    {
+      "start": 912261120,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 86690304
+    },
+    {
+      "start": 913309696,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 85641728
+    },
+    {
+      "start": 914358272,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 84593152
+    },
+    {
+      "start": 915406848,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 83544576
+    },
+    {
+      "start": 916455424,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 82496000
+    },
+    {
+      "start": 917504000,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 81447424
+    },
+    {
+      "start": 918552576,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 80398848
+    },
+    {
+      "start": 919601152,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 79350272
+    },
+    {
+      "start": 920649728,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 78301696
+    },
+    {
+      "start": 921698304,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 77253120
+    },
+    {
+      "start": 922746880,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 76204544
+    },
+    {
+      "start": 923795456,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 75155968
+    },
+    {
+      "start": 924844032,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 74107392
+    },
+    {
+      "start": 925892608,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 73058816
+    },
+    {
+      "start": 926941184,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 72010240
+    },
+    {
+      "start": 927989760,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 70961664
+    },
+    {
+      "start": 929038336,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 69913088
+    },
+    {
+      "start": 930086912,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 68864512
+    },
+    {
+      "start": 931135488,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 67815936
+    },
+    {
+      "start": 932184064,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 66767360
+    },
+    {
+      "start": 933232640,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 65718784
+    },
+    {
+      "start": 934281216,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 64670208
+    },
+    {
+      "start": 935329792,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 63621632
+    },
+    {
+      "start": 936378368,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 62573056
+    },
+    {
+      "start": 937426944,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 61524480
+    },
+    {
+      "start": 938475520,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 60475904
+    },
+    {
+      "start": 939524096,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 59427328
+    },
+    {
+      "start": 940572672,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 58378752
+    },
+    {
+      "start": 941621248,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 57330176
+    },
+    {
+      "start": 942669824,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 56281600
+    },
+    {
+      "start": 943718400,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 55233024
+    },
+    {
+      "start": 944766976,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 54184448
+    },
+    {
+      "start": 945815552,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 53135872
+    },
+    {
+      "start": 946864128,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 52087296
+    },
+    {
+      "start": 947912704,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 51038720
+    },
+    {
+      "start": 948961280,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 49990144
+    },
+    {
+      "start": 950009856,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 48941568
+    },
+    {
+      "start": 951058432,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 47892992
+    },
+    {
+      "start": 952107008,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 46844416
+    },
+    {
+      "start": 953155584,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 45795840
+    },
+    {
+      "start": 954204160,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 44747264
+    },
+    {
+      "start": 955252736,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 43698688
+    },
+    {
+      "start": 956301312,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 42650112
+    },
+    {
+      "start": 957349888,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 41601536
+    },
+    {
+      "start": 958398464,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 40552960
+    },
+    {
+      "start": 959447040,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 39504384
+    },
+    {
+      "start": 960495616,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 38455808
+    },
+    {
+      "start": 961544192,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 37407232
+    },
+    {
+      "start": 962592768,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 36358656
+    },
+    {
+      "start": 963641344,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 35310080
+    },
+    {
+      "start": 964689920,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 34261504
+    },
+    {
+      "start": 965738496,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 33212928
+    },
+    {
+      "start": 966787072,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 32164352
+    },
+    {
+      "start": 967835648,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 31115776
+    },
+    {
+      "start": 968884224,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 30067200
+    },
+    {
+      "start": 969932800,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 29018624
+    },
+    {
+      "start": 970981376,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 27970048
+    },
+    {
+      "start": 972029952,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 26921472
+    },
+    {
+      "start": 973078528,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 25872896
+    },
+    {
+      "start": 974127104,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 24824320
+    },
+    {
+      "start": 975175680,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 23775744
+    },
+    {
+      "start": 976224256,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 22727168
+    },
+    {
+      "start": 977272832,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 21678592
+    },
+    {
+      "start": 978321408,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 20630016
+    },
+    {
+      "start": 979369984,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 19581440
+    },
+    {
+      "start": 980418560,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 18532864
+    },
+    {
+      "start": 981467136,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 17484288
+    },
+    {
+      "start": 982515712,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 16435712
+    },
+    {
+      "start": 983564288,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 15387136
+    },
+    {
+      "start": 984612864,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 14338560
+    },
+    {
+      "start": 985661440,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 13289984
+    },
+    {
+      "start": 986710016,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 12241408
+    },
+    {
+      "start": 987758592,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 11192832
+    },
+    {
+      "start": 988807168,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 10144256
+    },
+    {
+      "start": 989855744,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 9095680
+    },
+    {
+      "start": 990904320,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 8047104
+    },
+    {
+      "start": 991952896,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 6998528
+    },
+    {
+      "start": 993001472,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 5949952
+    },
+    {
+      "start": 994050048,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 4901376
+    },
+    {
+      "start": 995098624,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 3852800
+    },
+    {
+      "start": 996147200,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 2804224
+    },
+    {
+      "start": 997195776,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 1755648
+    },
+    {
+      "start": 998244352,
+      "targets": 1048576,
+      "pairs": 4096,
+      "full_steps": 1024,
+      "final_step_targets": 0,
+      "steps": 1024,
+      "balance": 707072
+    },
+    {
+      "start": 999292928,
+      "targets": 707072,
+      "pairs": 2762,
+      "full_steps": 690,
+      "final_step_targets": 512,
+      "steps": 691,
+      "balance": 0
+    }
+  ]
+}
