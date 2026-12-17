@@ -112,18 +112,31 @@ def split(raw):
     return np.frombuffer(raw, dtype="u1").reshape(-1, 2).T.copy()
 
 
+def interleaved(data):
+    # Use two independent byte copies instead of a transposed strided copy.
+    src = np.frombuffer(data, dtype="u1").reshape(2, -1)
+    result = np.empty((src.shape[1], 2), dtype="u1")
+    result[:, 0] = src[0]
+    result[:, 1] = src[1]
+    return result
+
+
 def join(data):
-    return np.frombuffer(data, dtype="u1").reshape(2, -1).T.copy().tobytes()
+    return interleaved(data).tobytes()
 
 
-def unpack(data, n):
+def unpack_array(data, n):
     check(n > 0 and n <= PART and n % 2 == 0)
     check(zs.frame_content_size(data) == n)
-    return join(
+    return interleaved(
         zs.ZstdDecompressor().decompress(
             data, max_output_size=n, allow_extra_data=False
         )
     )
+
+
+def unpack(data, n):
+    return unpack_array(data, n).tobytes()
 
 
 def delta(old, new, comp):
@@ -136,7 +149,7 @@ def delta(old, new, comp):
 
 
 def undo(old, encoded):
-    d = np.frombuffer(unpack(encoded, len(old)), dtype="<u2").copy()
+    d = unpack_array(encoded, len(old)).view("<u2").ravel()
     d -= np.uint16(128)
     d += np.frombuffer(old, dtype="<u2")
     return d.tobytes()
@@ -237,3 +250,17 @@ def check_claim(path, worker, sha256, require_full=True):
     with zipfile.ZipFile(path) as z:
         r, _ = inspect_zip(z, worker, assignment, parent, require_full)
     return r
+
+
+def timing_for(work, receipt, archive_sha):
+    """Recover time through the last save, or the pre-save time on older runs."""
+    elapsed = receipt["wall_s"]
+    p = work / "timing.json"
+    if not p.exists():
+        return elapsed
+    t = read(p)
+    if t.get("archive_sha256") != archive_sha:
+        return elapsed
+    final = t["wall_through_save_s"]
+    check(type(final) in (float, int) and elapsed <= final < 1e12)
+    return final

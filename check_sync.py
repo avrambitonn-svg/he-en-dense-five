@@ -5,13 +5,22 @@ from pathlib import Path
 import tempfile
 from unittest.mock import patch
 import sync
-from fiveio import check
+from fiveio import check, timing_for, canonical
+import team
 
 
 def main():
     doc = sync.contract()
     check(doc == json.loads((sync.ROOT / "coordination.json").read_text()))
     check(len({v["shard"] for v in doc["members"].values()}) == len(sync.WORKERS))
+    with tempfile.TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        check(timing_for(folder, {"wall_s": 10}, "ab") == 10)
+        (folder / "timing.json").write_bytes(
+            canonical(dict(archive_sha256="ab", wall_through_save_s=13))
+        )
+        check(timing_for(folder, {"wall_s": 10}, "ab") == 13)
+        check(timing_for(folder, {"wall_s": 10}, "bb") == 10)
     w = 6
     member = doc["members"][str(w)]
     example = dict(
@@ -34,6 +43,13 @@ def main():
         zip_sha256="ab" * 32,
         weights_sha256="01" * 32,
     )
+    with (
+        patch.object(team, "confirmed"),
+        patch.object(team, "heads", return_value={member["branch"]: "a" * 40}),
+        patch.object(team, "read_worker", return_value=example),
+    ):
+        state = team.snapshot()
+        check(state["reported_targets"] == 131072 and state["merged_targets"] is None)
     with (
         tempfile.TemporaryDirectory() as tmp,
         patch.object(sync, "BASE", str(Path(tmp) / "test")),

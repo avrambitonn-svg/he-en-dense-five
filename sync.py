@@ -16,6 +16,7 @@ from urllib.request import urlopen
 
 from fiveio import ROOT, BASE, canonical, check, read, round_id, spec, check_claim, sha
 from allocation import WORKERS, PER_WORKER
+from fiveio import timing_for
 
 LOCK = "book-866-v1"
 BASELINE = "https://raw.githubusercontent.com/avrambitonn-svg/he-en-dense-five/main/coordination.json"
@@ -71,7 +72,7 @@ def status(worker, work):
         steps=reported["steps"],
         targets=total,
         mean_nll=reported["loss_sum"] / total,
-        wall_s=reported["wall_s"],
+        wall_s=timing_for(root, reported, info["sha256"]),
         cpu_s=reported["cpu_s"],
         peak_kib=reported["peak_kib"],
         layers=reported["layers"],

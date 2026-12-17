@@ -33,6 +33,9 @@ from fiveio import (
     MODEL_SIZE,
     PARENT_STEP,
     round_id,
+    atomic,
+    canonical,
+    timing_for,
     read,
     check,
     spec,
@@ -155,7 +158,11 @@ def train(args):
             and record["torch"] == str(torch.__version__),
             "Restore with same mode, threads and torch version",
         )
-        prev_wall = record["wall_s"]
+        prev_wall = (
+            timing_for(work, record, read(work / "latest.json")["sha256"])
+            if saved
+            else 0.0
+        )
         start = record["steps"]
         if start >= args.steps:
             print(
@@ -238,8 +245,23 @@ def train(args):
             if stop or i % args.checkpoint_every == 0:
                 record["wall_s"] = prev_wall + time.monotonic() - started
                 result = save(work, worker, parent, assignment, cache, net, opt, record)
+                through = prev_wall + time.monotonic() - started
+                timing = dict(
+                    archive_sha256=result["sha256"],
+                    wall_through_save_s=through,
+                    last_save_s=through - record["wall_s"],
+                    targets=record["targets"],
+                    training_targets_per_second=record["targets"] / through,
+                )
+                atomic(work / "timing.json", canonical(timing))
                 print(
-                    "Saved", i, result["sha256"], result["bytes"], "bytes", flush=True
+                    "Saved",
+                    i,
+                    result["sha256"],
+                    result["bytes"],
+                    "bytes",
+                    timing,
+                    flush=True,
                 )
             if stop:
                 break
