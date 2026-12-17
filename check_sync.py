@@ -7,6 +7,7 @@ from unittest.mock import patch
 import sync
 from fiveio import check, timing_for, canonical
 import team
+import progress
 
 
 def main():
@@ -21,6 +22,30 @@ def main():
         )
         check(timing_for(folder, {"wall_s": 10}, "ab") == 13)
         check(timing_for(folder, {"wall_s": 10}, "bb") == 10)
+        (folder / "w2").mkdir()
+        log = folder / "w2/steps.jsonl"
+
+        def sample(i):
+            return canonical(
+                dict(
+                    local=i,
+                    worker=2,
+                    full_targets=i * 1024,
+                    layers=28,
+                    seconds=10800 / 1024,
+                )
+            )
+
+        log.write_bytes(sample(1) + sample(2) + sample(1) + sample(2) + sample(3)[:-5])
+        check(progress.tail_count(log, 2) == (2048, 1048576 / 10800, 2))
+        log.write_bytes(b"".join(sample(i) for i in range(1, 1025)))
+        q = progress.report(folder, 2)
+        check(
+            q["budget_percent"] == 0.1048576
+            and q["shard_percent"] == 100
+            and q["segment_count"] == 954
+        )
+        check(q["saved_manifest_targets"] == 0 and q["shard_remaining"] == 0)
     w = 6
     member = doc["members"][str(w)]
     example = dict(
