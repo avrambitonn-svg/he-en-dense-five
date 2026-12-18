@@ -16,6 +16,10 @@ The companion file `shards/wN.sources.json` lists the source IDs in `sources_by_
 * **English Wikipedia contributors**. [2023-11-01 English training snapshot](https://huggingface.co/datasets/wikimedia/wikipedia/tree/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.en). The per-worker credit files link to articles and their histories. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 * **Historical English books**. Public domain editions in the United States obtained through [Project Gutenberg](https://www.gutenberg.org/). See the credit files for authors, translators and individual book links. The excerpts omit the distribution headers, footers and notices. Check local rights before redistributing outside the United States. Historical descriptions may be outdated.
 
+## Development data
+
+[wiki-dev-4096.json](wiki-dev-4096.json) contains public development passages adapted from the Hebrew and English Wikipedia snapshots cited above. Each record credits the contributors through an article link. Open its history to identify the contributors and revisions. The text was cleaned, filtered, encoded with the project tokenizer and cropped to the last 49 tokens per passage. Only the last 32 tokens of each window are scored. These adaptations are provided under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Keep them out of training. This file contains no final test material.
+
 ## Changes
 
 The excerpts were screened for training and evaluation separation, then filtered for language, code, contact information and markup. Formatting, repeated passages, some references and exercises were removed. Punctuation and spacing may have been normalized. Some adjacent passages in one work were joined. Each excerpt was cut to length and encoded with the project tokenizer. Adaptations of Wikimedia text remain available under CC BY-SA 4.0. The fifteen data files are distributed under CC BY-SA 4.0, preserving earlier rights and attribution for the individual works. No affiliation or endorsement is implied. Automatic filtering cannot guarantee that every sentence is current or correct.
