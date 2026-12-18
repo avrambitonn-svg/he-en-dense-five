@@ -13,6 +13,7 @@ import os
 import re
 import shutil
 import subprocess
+import time
 from copy import copy
 from pathlib import Path
 
@@ -28,6 +29,7 @@ MAX_BYTES = 16 << 20
 PAGE = 64
 PAGE_LIMIT = 2048 * PAGE
 MAX_PAGES = 1024
+RETRY_DELAYS = (2, 8, 30, 90)
 KEYS = {
     "parent",
     "ranks",
@@ -257,8 +259,10 @@ def git(where, *args, data=None, allow_error=False, timeout=100):
         # not change global Git settings or print credentials.
         helper = ["-c", "credential.https://github.com.helper=!gh auth git-credential"]
     readonly = args[0] in ("fetch", "ls-remote") or "--dry-run" in args
-    attempts = 3 if readonly and REMOTE in args else 1
+    attempts = 1 + len(RETRY_DELAYS) if readonly and REMOTE in args else 1
     for n in range(attempts):
+        if n:
+            time.sleep(RETRY_DELAYS[n - 1])
         try:
             p = subprocess.run(
                 [
@@ -487,7 +491,11 @@ class Remote:
             .strip()
         )
         check(hexdigest(commit, 40))
-        for n in range(3):
+        for n in range(1 + len(RETRY_DELAYS)):
+            # Only a transient failure with the same remote parent can reach
+            # another iteration. Publish the identical commit even after a delay.
+            if n and self.url == REMOTE:
+                time.sleep(RETRY_DELAYS[n - 1])
             try:
                 attempt = git(
                     self.where,

@@ -54,6 +54,41 @@ def expect_error(fn):
     raise RuntimeError("Invalid test case accepted")
 
 
+def check_delays(tmp):
+    # The remote path is never contacted. Simulate delayed transport and
+    # hard denials separately, with a clock stub so the test remains fast.
+    ok = subprocess.CompletedProcess(["git"], 0, b"ok", b"")
+    flaky = subprocess.CompletedProcess(["git"], 128, b"", b"HTTP 503")
+    args = (tmp, "fetch", "--quiet", live_ledger.REMOTE, REF)
+    with (
+        patch.object(
+            live_ledger.subprocess, "run", side_effect=[flaky] * 4 + [ok]
+        ) as run,
+        patch.object(live_ledger.time, "sleep") as delay,
+    ):
+        assert git(*args) == b"ok" and run.call_count == 5
+        assert (
+            tuple(c.args[0] for c in delay.call_args_list) == live_ledger.RETRY_DELAYS
+        )
+    with (
+        patch.object(live_ledger.subprocess, "run", return_value=flaky) as run,
+        patch.object(live_ledger.time, "sleep") as delay,
+    ):
+        expect_error(lambda: git(*args))
+        assert run.call_count == 5 and delay.call_count == 4
+    for status in (b"HTTP 401", b"HTTP 403", b"HTTP 429", b"Permission denied"):
+        denied = subprocess.CompletedProcess(["git"], 128, b"", status)
+        with (
+            patch.object(live_ledger.subprocess, "run", return_value=denied) as run,
+            patch.object(live_ledger.time, "sleep") as delay,
+        ):
+            expect_error(lambda: git(*args))
+            assert run.call_count == 1 and delay.call_count == 0
+    print(
+        "Temporary network failure recovery, bounded retry and permission checks passed."
+    )
+
+
 def exercise(tmp):
     remote = tmp / "origin"
     remote.mkdir()
@@ -202,4 +237,5 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Do not disable checks")
     with tempfile.TemporaryDirectory() as d:
+        check_delays(Path(d))
         exercise(Path(d))
