@@ -74,7 +74,32 @@ def examine(tables, length):
     return result
 
 
-def run(length, threads, cache):
+def checked_parent(root):
+    """Validate only the two manifests needed for restoring weights offline."""
+    from fiveio import PARENT_STEP, ROUND_ID, check, sha
+
+    def verified(name, expected):
+        path = root / name
+        check(
+            path.is_file()
+            and not path.is_symlink()
+            and 0 < path.stat().st_size <= 1 << 20
+        )
+        raw = path.read_bytes()
+        check(sha(raw) == expected, f"Unexpected {name}")
+        return json.loads(raw)
+
+    manifest = verified("round.json", ROUND_ID)
+    parent = verified("parent.json", manifest["parent_sha256"])
+    check(
+        parent["format"] == "dense-bf16-split-v1"
+        and parent["model_sha256"] == manifest["model_sha256"]
+        and parent["step"] == manifest["step"] == PARENT_STEP
+    )
+    return parent
+
+
+def run(length, threads, cache, *, prime=False):
     import torch
 
     from gated import rotary
@@ -83,13 +108,15 @@ def run(length, threads, cache):
     torch.set_num_interop_threads(1)
     parent = None
     if cache is not None:
-        from fiveio import parent_blocks, spec
+        from fiveio import ROOT, parent_blocks
         from weights import stream_to_model
 
-        _, parent, _ = spec(1)
+        parent = checked_parent(ROOT)
         model = stream_to_model(parent_blocks(parent, cache))
         if model.count() != 1543714304:
             raise ValueError("Unexpected parent architecture")
+    if prime:
+        rotary(torch.arange(1), 128, 1_000_000)
     pos = torch.arange(length)
     # Capture all three results before any digest, cast or comparison.
     tables = [rotary(pos, 128, 1_000_000) for _ in range(3)]
@@ -97,6 +124,7 @@ def run(length, threads, cache):
     data = {
         "threads": threads,
         "length": length,
+        "one_position_warmup": prime,
         "torch": str(torch.__version__),
         "loaded_parent": parent["step"] if parent else None,
         "measurements": info,
@@ -114,6 +142,11 @@ def main():
     p.add_argument("length", type=int, choices=sorted(EXPECTED))
     p.add_argument("--threads", type=int, choices=(1, 2, 3, 4), default=4)
     p.add_argument(
+        "--prime",
+        action="store_true",
+        help="Run a one-position probe before the three full tables in this process only",
+    )
+    p.add_argument(
         "--cache", type=Path, help="Read locally cached public step-866 fragments first"
     )
     a = p.parse_args()
@@ -124,7 +157,7 @@ def main():
         OPENBLAS_NUM_THREADS="1",
         OMP_WAIT_POLICY="PASSIVE",
     )
-    if not run(a.length, a.threads, a.cache):
+    if not run(a.length, a.threads, a.cache, prime=a.prime):
         raise SystemExit(
             "Rotary mismatch. Preserve the evidence and pause the comparison."
         )
