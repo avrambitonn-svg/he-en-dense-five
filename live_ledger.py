@@ -522,10 +522,33 @@ class Remote:
                 return remote, seen, True
             if remote != prev:
                 return remote, seen, False
-            check(
-                transient(attempt),
-                "Publication rejected. A repository writer is required.",
-            )
+            if not transient(attempt):
+                # Emit a closed set of non-secret categories, never stderr or
+                # credentials. An unrecognized refusal remains a hard stop.
+                msg = (attempt.stderr + attempt.stdout).lower()
+                label = next(
+                    (
+                        s.decode()
+                        for s in (
+                            b"rate limit",
+                            b"429",
+                            b"403",
+                            b"401",
+                            b"permission",
+                            b"authentication",
+                            b"remote rejected",
+                            b"not found",
+                            b"non-fast-forward",
+                            b"denied",
+                            b"rejected",
+                        )
+                        if s in msg
+                    ),
+                    "unspecified refusal",
+                )
+                raise ValueError(
+                    f"Publication rejected. Git status {attempt.returncode}, {label}."
+                )
         raise RuntimeError(
             "Publication not confirmed. Check the shared head before resuming."
         )
