@@ -11,11 +11,12 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 from fiveio import ROOT, check, digest, read, sha, spec, verify
+from live_course import ADDED, FIRST, extra, load_block
 from live_ledger import hexdigest, identity
 
 CONT = ROOT / "continuation"
 INDEX = "475b82edd7d257b31d9597919e0672f1c4b513ddc57fb4906d5b02d4ae250253"
-BLOCKS = (10, 11, 16, 17, 18, 19)
+BLOCKS = FIRST + ADDED
 DOC = ROOT / "live-origin.json"
 
 
@@ -26,8 +27,8 @@ def index():
         doc["schema"] == doc["worker"] == 1
         and doc["tokenizer_sha256"] == digest(ROOT / "tokenizer.json")
     )
-    check(tuple(t["block"] for t in doc["blocks"]) == BLOCKS)
-    return doc["blocks"]
+    check(tuple(t["block"] for t in doc["blocks"]) == FIRST)
+    return doc["blocks"] + extra(INDEX, doc["tokenizer_sha256"])
 
 
 def dataset(w, offset):
@@ -45,6 +46,11 @@ def _load(w, block):
     if block == 0:
         _, _, meta = spec(w)
         f = ROOT / "shards" / meta["name"]
+        x = load_file(f)["pairs"]
+    elif block > len(FIRST):
+        check(w == 1)
+        meta = index()[block - 1]
+        x = load_block(meta)
     else:
         meta = index()[block - 1]
         check(w == 1 and meta["name"] == f"c{BLOCKS[block - 1]}.safetensors")
@@ -54,7 +60,7 @@ def _load(w, block):
         )
         f = CONT / meta["name"]
         verify(f, meta)
-    x = load_file(f)["pairs"]
+        x = load_file(f)["pairs"]
     check(
         x.dtype == torch.int32
         and tuple(x.shape) == (4096, 2, 129)
@@ -101,7 +107,7 @@ def protocol(anchor):
         "targets": n + 1024**2,
         "seen": {str(k): 1024 if k == 1 else 0 for k in range(1, 16)},
         "limits": {
-            str(k): 1024 * (1 + len(BLOCKS) if k == 1 else 1) for k in range(1, 16)
+            str(k): 1024 * (1 + len(FIRST) if k == 1 else 1) for k in range(1, 16)
         },
     }
     return info

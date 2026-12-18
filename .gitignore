@@ -8,6 +8,7 @@ outputs/
 *.partial
 *.log
 *.zst
+!continuation/c[23][0-9].safetensors.zst
 *.zip
 *.tmp
 .DS_Store

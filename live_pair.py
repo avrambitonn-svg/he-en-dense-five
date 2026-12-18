@@ -30,6 +30,7 @@ import live
 from fetch import fetch
 from fiveio import CACHE, ROOT, atomic, check, inspect_zip, read, restored, spec
 from gated import FULL
+from live_course import LIMIT
 from live_fingerprint import optimizer_hash, two_stage_hashes
 from live_groups import DiskMean, agree
 from live_inputs import DOC, contract, dataset, get_anchor
@@ -119,6 +120,8 @@ def save(path, stage, log):
 
 
 def checkpoint(path, net, head):
+    from live_store import offset_only
+
     if not path.exists():
         return None
     check(path.is_file() and not path.is_symlink())
@@ -126,11 +129,12 @@ def checkpoint(path, net, head):
     entries.update({k: len(b) for k, b in pages(net)})
     check(path.stat().st_size <= sum(entries.values()) + (1 << 20))
     with zipfile.ZipFile(path) as z:
-        check(sorted(z.namelist()) == sorted(entries))
+        check(not z.comment and sorted(z.namelist()) == sorted(entries))
         for v in z.infolist():
             check(
                 v.compress_type == zipfile.ZIP_STORED
-                and not v.extra
+                and not v.comment
+                and offset_only(v)
                 and v.flag_bits == 0
             )
             check(0 < v.file_size == v.compress_size <= entries[v.filename])
@@ -240,6 +244,7 @@ def execute(stage, local, ranks, count, kernel, folder):
     dist.all_reduce(changes, op=dist.ReduceOp.MIN)
     wh, oh = two_stage_hashes(stage.net, stage.opt.state)
     event = {
+        **local.material(ranks, count),
         "parent": local.tip,
         "ranks": ranks,
         "steps": count,
@@ -307,6 +312,7 @@ def work(args, where, w, link, prior):
             )
             del net
             lag = 0
+            refresh = local.step < head.step
             live.show(
                 phase="stage_loaded",
                 rank=link.rank,
@@ -347,6 +353,18 @@ def work(args, where, w, link, prior):
             or link.halt(bool(stop) or (where / "STOP").exists())
         ):
             break
+        if refresh:
+            refresh = False
+            rev, head, accepted = link.head(local)
+            check(not accepted and head.extension_of(local))
+            if not link.rank:
+                live.show(
+                    phase="refresh_after_replay",
+                    loaded=local.step,
+                    step=head.step,
+                    credited=0,
+                )
+            continue
         n = min(args.every if not collisions else 1, target - local.seen[str(w)])
         result = execute(stage, local, [w], n, args.kernel, where)
         rev, head, ok = link.head(local, rev, result)
@@ -397,7 +415,7 @@ def main(args):
     check(
         1 <= args.split <= 27
         and 1 <= args.every <= 128
-        and 0 <= args.steps <= 7168
+        and 0 <= args.steps <= LIMIT
         and 1 <= args.save_every <= 1024
     )
     os.umask(0o077)

@@ -30,6 +30,7 @@ os.environ.update(
 from filelock import FileLock
 
 from fiveio import CACHE, ROOT, atomic, check, read
+from live_course import LIMIT
 from live_inputs import contract, dataset
 from live_ledger import KERNELS, MAX_BYTES, Ledger, Remote, hexdigest, identity
 
@@ -160,6 +161,7 @@ def run_segment(
     else:
         weights, state = signature(net, opt)
     event = {
+        **log.material(ranks, count),
         "parent": log.tip,
         "ranks": ranks,
         "steps": count,
@@ -175,10 +177,10 @@ def run_segment(
     return event
 
 
-def catch_up(net, opt, local, latest, where, interval, save):
+def catch_up(net, opt, local, latest, where, interval, save, since_save=0):
     """Only accept actual locally reproduced model and moment digests."""
     check(latest.extension_of(local))
-    since_save = 0
+    check(0 <= since_save < interval)
     for row in latest.events[len(local.events) :]:
         result = run_segment(
             net, opt, local, row["ranks"], row["steps"], row["kernel"], where
@@ -194,6 +196,20 @@ def catch_up(net, opt, local, latest, where, interval, save):
             since_save = 0
     check(local.state() == latest.state())
     return since_save
+
+
+def after_replay(link, rev, model, net, opt, where, lag, interval, save, seen_path):
+    """Bound the refresh to one read. A later race still goes through submit."""
+    before = model.step
+    current, latest, accepted = link.head(model)
+    check(not accepted and latest.extension_of(model))
+    if current == rev:
+        check(latest.state() == model.state())
+    if latest.step > before:
+        lag = catch_up(net, opt, model, latest, where, interval, save, lag)
+        atomic(seen_path, model.body)
+    show(phase="refresh_after_replay", loaded=before, step=model.step, credited=0)
+    return current, lag
 
 
 class Link:
@@ -332,9 +348,10 @@ def work(args, where, ranks, link, prior, pages):
         else:
             net, state, local = starting(args.cache, current.origin, into=into)
         opt = optimizer(state)
+        behind = local.step < current.step
         lag = catch_up(net, opt, local, current, where, args.save_every, save)
         atomic(seen_path, local.body)
-        return net, opt, local, lag
+        return net, opt, local, lag, behind
 
     recent = (
         None
@@ -356,7 +373,8 @@ def work(args, where, ranks, link, prior, pages):
 
     for s in (signal.SIGINT, signal.SIGTERM):
         signal.signal(s, pause)
-    net, opt, model, lag = load(head)
+    net, opt, model, lag, loaded_behind = load(head)
+    refresh = not args.pull and link.halt(loaded_behind)
     collisions = 0
     while not args.pull:
         remaining = min(
@@ -365,6 +383,12 @@ def work(args, where, ranks, link, prior, pages):
         )
         if remaining <= 0 or link.halt(bool(signals) or (where / "STOP").exists()):
             break
+        if refresh:
+            rev, lag = after_replay(
+                link, rev, model, net, opt, where, lag, args.save_every, save, seen_path
+            )
+            refresh = False
+            continue
         if link.group:
             agree(identity(model.state()))
         n = min(args.every if collisions == 0 else 1, remaining)
@@ -389,7 +413,7 @@ def work(args, where, ranks, link, prior, pages):
                 save(net, opt, model)
                 lag = 0
             if new.body != model.body:
-                lag += catch_up(net, opt, model, new, where, args.save_every, save)
+                lag = catch_up(net, opt, model, new, where, args.save_every, save, lag)
                 atomic(seen_path, model.body)
         else:
             show(
@@ -402,7 +426,8 @@ def work(args, where, ranks, link, prior, pages):
             pages.close()
             del net, opt
             gc.collect()
-            net, opt, model, lag = load(new)
+            net, opt, model, lag, loaded_behind = load(new)
+            refresh = link.halt(loaded_behind)
             collisions += 1
         rev = current
     if lag or not local_path.exists():
@@ -435,7 +460,7 @@ def main(args):
     if args.pull:
         check(len(selected) == 1)
     check(
-        0 <= args.steps <= 7168
+        0 <= args.steps <= LIMIT
         and 1 <= args.every <= 128
         and 1 <= args.save_every <= 1024
     )

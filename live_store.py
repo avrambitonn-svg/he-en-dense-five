@@ -6,6 +6,7 @@ import hashlib
 import json
 import os
 import shutil
+import struct
 import tempfile
 import zipfile
 
@@ -61,6 +62,18 @@ def starting(cache, origin, *, into=None):
     return net, state, Ledger(origin)
 
 
+def offset_only(entry):
+    """Python's central directory uses ZIP64 offsets past 2 GiB.
+
+    All numeric members are independently bounded below that size. Permit
+    only the exact offset field, never an arbitrary ZIP extension.
+    """
+    return not entry.extra or (
+        entry.header_offset > zipfile.ZIP64_LIMIT
+        and entry.extra == struct.pack("<HHQ", 1, 8, entry.header_offset)
+    )
+
+
 def local_meta(z, base):
     expected = [name(i) for i in range(len(base["parts"]))] + [
         "optimizer.safetensors",
@@ -71,6 +84,7 @@ def local_meta(z, base):
         sorted(z.namelist()) == sorted(expected),
         f"Wrong numeric snapshot members. Found {len(z.namelist())}, expected {len(expected)}.",
     )
+    check(not z.comment)
     for entry in z.infolist():
         cap = 4096 if entry.filename == "state.json" else (PART + (1 << 20))
         check(
@@ -78,7 +92,8 @@ def local_meta(z, base):
             and entry.file_size == entry.compress_size
             and 0 <= entry.file_size <= cap
             and entry.flag_bits == 0
-            and not entry.extra
+            and not entry.comment
+            and offset_only(entry)
         )
     return json.loads(z.read("state.json"))
 

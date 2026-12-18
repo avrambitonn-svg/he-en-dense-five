@@ -16,6 +16,7 @@ import subprocess
 from copy import copy
 from pathlib import Path
 
+import live_course as course
 from fiveio import BASE, canonical, check, sha
 
 BRANCH = "live/866-v1"
@@ -88,6 +89,7 @@ class Ledger:
         )
         self.origin = origin
         self.tip = identity(origin)
+        self.course = course.PIN if self.tip == course.ORIGIN else None
         self.weights = origin["weights"]
         self.optimizer = origin["optimizer"]
         self.seen = origin["seen"].copy()
@@ -105,8 +107,18 @@ class Ledger:
                 )
                 self._advance(row)
 
+    def limit(self, worker):
+        if self.course and worker == 1:
+            return course.LIMIT
+        return self.origin["limits"][str(worker)]
+
+    def material(self, group, steps):
+        if self.course and 1 in group and self.seen["1"] + steps > course.BOUNDARY:
+            return {"reading_sha256": self.course}
+        return {}
+
     def _advance(self, row):
-        check(type(row) is dict and set(row) == KEYS)
+        check(type(row) is dict and KEYS.issubset(row))
         check(row["parent"] == self.tip, "Forked, repeated or out-of-order update")
         group = row["ranks"]
         check(
@@ -117,6 +129,12 @@ class Ledger:
         check(group == sorted(set(group)), "Duplicate or unordered participants")
         steps = row["steps"]
         check(positive(steps, MAX_BLOCK) and row["kernel"] in KERNELS)
+        material = self.material(group, steps)
+        check(
+            set(row) == KEYS.union(material)
+            and all(row[k] == v for k, v in material.items()),
+            "Unexpected or missing reading manifest",
+        )
         check(
             type(row["layers"]) is int
             and row["layers"] == 28
@@ -134,9 +152,7 @@ class Ledger:
             )
         for worker in group:
             k = str(worker)
-            check(
-                self.seen[k] + steps <= self.origin["limits"][k], "Out of assigned data"
-            )
+            check(self.seen[k] + steps <= self.limit(worker), "Out of assigned data")
         self.step += steps
         self.targets += UNIT * len(group) * steps
         for w in group:
@@ -160,7 +176,7 @@ class Ledger:
         return child
 
     def remaining(self, ranks):
-        return min(self.origin["limits"][str(w)] - self.seen[str(w)] for w in ranks)
+        return min(self.limit(w) - self.seen[str(w)] for w in ranks)
 
     def state(self):
         return {
@@ -327,7 +343,10 @@ def progress(log):
     ]
     for i, name in enumerate(labels, 1):
         n = log.seen[str(i)]
-        left = log.origin["limits"][str(i)] - n
+        # The original dashboard is itself hashed and checked on every read.
+        # Show the extra quota once its first signed update is part of history.
+        limit = log.origin["limits"][str(i)]
+        left = (log.limit(i) if n > limit else limit) - n
         lines.append(f"| {name} | {i} | {n * UNIT:,} | {left * UNIT:,} |")
     lines += [
         "",
