@@ -26,15 +26,27 @@ from fiveio import (
     spec,
     undo,
 )
-from live_fingerprint import optimizer_hash, weights_hash
+from live_fingerprint import optimizer_hash
+from live_fingerprint import weights_hash as full_hash
 from live_inputs import DOC, get_anchor
 from live_ledger import Ledger, hexdigest
+from paged_cpu import Paged
 from weights import optimizer_bytes, pieces, split_stream, stream_to_model
 
 LOCAL = "state.zip"
 
 
-def starting(cache, origin):
+def weights_hash(net):
+    return net.fingerprint() if isinstance(net, Paged) else full_hash(net)
+
+
+def read_weights(stream, expected, into):
+    if into is not None:
+        return into.load(stream, expected)
+    return stream_to_model(stream)
+
+
+def starting(cache, origin, *, into=None):
     item = read(DOC)
     path = get_anchor(cache, item)
     _, parent, assignment = spec(1)
@@ -45,7 +57,7 @@ def starting(cache, origin):
         )
         state = optimizer_bytes(raw)
         check(optimizer_hash(state) == origin["optimizer"])
-        net = stream_to_model(restored(parent, z, r, cache))
+        net = read_weights(restored(parent, z, r, cache), origin["weights"], into)
     return net, state, Ledger(origin)
 
 
@@ -68,7 +80,7 @@ def local_meta(z, base):
     return json.loads(z.read("state.json"))
 
 
-def restore(path, cache, current):
+def restore(path, cache, current, *, into=None):
     _, base, _ = spec(1)
     check(
         path.is_file()
@@ -87,7 +99,7 @@ def restore(path, cache, current):
         state = optimizer_bytes(z.read("optimizer.safetensors"))
         check(optimizer_hash(state) == prior.optimizer)
         required = {"weights_sha256": archived}
-        net = stream_to_model(restored(base, z, required, cache))
+        net = read_weights(restored(base, z, required, cache), archived, into)
     check(
         (weights_hash(net) if prior.events else archived) == prior.weights,
         "Snapshot weights differ from shared tip",
@@ -112,8 +124,9 @@ def snapshot(path, cache, net, state, log):
         candidate = type(path)(tmp) / "new.zip"
         h = hashlib.sha256()
         with zipfile.ZipFile(candidate, "x", compression=zipfile.ZIP_STORED) as z:
+            source = net.stream() if isinstance(net, Paged) else pieces(net)
             for i, (old, new) in enumerate(
-                zip(parent_blocks(base, cache), split_stream(pieces(net)), strict=True)
+                zip(parent_blocks(base, cache), split_stream(source), strict=True)
             ):
                 check(len(old) == len(new))
                 encoded = delta(old, new, comp)

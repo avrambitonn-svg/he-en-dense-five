@@ -13,6 +13,7 @@ import json
 import os
 import signal
 import time
+from contextlib import ExitStack
 from datetime import timedelta
 from pathlib import Path
 
@@ -91,7 +92,8 @@ def run_segment(
     import torch.distributed as dist
 
     from live_groups import Group, agree, replay_group
-    from train import step
+    from paged_cpu import Paged
+    from train import MODEL_SIZE, step
 
     check(0 < count <= log.remaining(ranks))
     objective = layout(kernel)
@@ -118,7 +120,11 @@ def run_segment(
         else:
             w = ranks[0 if rank is None else rank]
             batch = dataset(w, log.seen[str(w)] + i)
-            result = step(net, reducer, batch, j, objective, 0.00006)
+            if isinstance(net, Paged):
+                result = net.step(reducer, batch, j, objective, 0.00006)
+                check(result["targets"] == 1024 and net.count() == MODEL_SIZE)
+            else:
+                result = step(net, reducer, batch, j, objective, 0.00006)
             loss = result["loss"]
             least = result["least_changes"]
             if collective:
@@ -145,7 +151,14 @@ def run_segment(
                 valid_targets=1024 * len(ranks),
                 committed=False,
             )
-    weights, state = signature(net, opt)
+    if isinstance(net, Paged) and (rank is not None or len(ranks) == 1):
+        from live_fingerprint import optimizer_hash
+
+        # The final pass hashed each updated tensor before eviction. Each
+        # scratch read checks the file again, including on local snapshot.
+        weights, state = result["weights"], optimizer_hash(opt.state)
+    else:
+        weights, state = signature(net, opt)
     event = {
         "parent": log.tip,
         "ranks": ranks,
@@ -249,12 +262,13 @@ class Link:
             dist.destroy_process_group()
 
 
-def work(args, where, ranks, link, prior):
+def work(args, where, ranks, link, prior, pages):
     import torch
     import torch.distributed as dist
 
     from fetch import fetch
     from live_store import LOCAL, restore, snapshot, starting
+    from paged_cpu import Paged
 
     torch.set_num_threads(4)
     if torch.get_num_interop_threads() != 1:
@@ -298,10 +312,15 @@ def work(args, where, ranks, link, prior):
         show(phase="snapshot", **item)
 
     def load(current):
+        mode = getattr(args, "memory", "full")
+        check(mode in ("full", "recompute", "disk"))
+        into = None
+        if mode != "full":
+            into = pages.enter_context(Paged(where if mode == "disk" else None))
         if local_path.exists():
-            net, state, local = restore(local_path, args.cache, current)
+            net, state, local = restore(local_path, args.cache, current, into=into)
         else:
-            net, state, local = starting(args.cache, current.origin)
+            net, state, local = starting(args.cache, current.origin, into=into)
         opt = optimizer(state)
         lag = catch_up(net, opt, local, current, where, args.save_every, save)
         atomic(seen_path, local.body)
@@ -363,6 +382,7 @@ def work(args, where, ranks, link, prior):
                 revision=current,
             )
             # The stale RAM copy has no authority. Keep the last good local file.
+            pages.close()
             del net, opt
             gc.collect()
             net, opt, model, lag = load(new)
@@ -413,7 +433,8 @@ def main(args):
         prior = Ledger(origin, seen.read_bytes() if seen.exists() else b"")
         link = Link(where, origin, selected)
         try:
-            work(args, where, selected, link, prior)
+            with ExitStack() as pages:
+                work(args, where, selected, link, prior, pages)
         finally:
             link.close()
 
@@ -433,11 +454,19 @@ if __name__ == "__main__":
         "--every", type=int, default=1, help="Publish every 1 to 128 complete updates."
     )
     p.add_argument("--save-every", type=int, default=64)
-    p.add_argument("--kernel", choices=KERNELS, default=KERNELS[0])
+    p.add_argument(
+        "--memory",
+        choices=("full", "recompute", "disk"),
+        default="full",
+        help="Recompute activations, optionally paging layers to a temporary local file.",
+    )
+    p.add_argument("--kernel", choices=KERNELS)
     action = p.add_mutually_exclusive_group()
     action.add_argument("--status", action="store_true")
     action.add_argument("--pull", action="store_true")
     a = p.parse_args()
+    if a.kernel is None:
+        a.kernel = KERNELS[0 if a.memory == "full" else 1]
     if not a.name and (a.status or a.pull):
         a.name = "1"
     main(a)

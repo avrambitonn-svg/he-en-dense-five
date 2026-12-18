@@ -17,6 +17,7 @@ import live
 import live_inputs
 import live_ledger
 import live_store as io
+import paged_cpu
 import train
 from check_live import origin
 from fiveio import check, sha
@@ -25,7 +26,7 @@ from live_ledger import Ledger, Remote, git
 from weights import pieces, stream_to_model
 
 
-def exercise(folder, phase="solo"):
+def exercise(folder, phase="solo", memory="full"):
     torch.manual_seed(44322)
     config = {**FULL, "d": 24, "heads": 3, "kv": 1, "inner": 48, "vocab": 384}
     initial = FullDense(config).to(torch.bfloat16)
@@ -44,14 +45,14 @@ def exercise(folder, phase="solo"):
     elif phase in ("read", "after_pair"):
         official = Remote(folder / "w0", start, local_fixture=repo)
 
-    def starting(cache, log):
-        return stream_to_model([old], config), {}, Ledger(log)
+    def starting(cache, log, *, into=None):
+        return io.read_weights([old], sha(old), into), {}, Ledger(log)
 
     def sample(w, n):
         g = torch.Generator().manual_seed(44333 + w * 1000 + n)
         return torch.randint(3, 384, (8, 129), generator=g)
 
-    def run(worker, steps, chunk=False):
+    def run(worker, steps, chunk=False, mode="full"):
         x = SimpleNamespace(
             name=str(worker),
             status=False,
@@ -60,12 +61,18 @@ def exercise(folder, phase="solo"):
             every=1,
             save_every=2,
             kernel=live.KERNELS[1 if chunk else 0],
+            memory=mode,
             cache=folder / "cache",
             work=folder / "work",
         )
         live.main(x)
 
+    class TinyPages(paged_cpu.Paged):
+        def __init__(self, folder):
+            super().__init__(folder, config)
+
     with (
+        patch.object(paged_cpu, "Paged", TinyPages),
         patch.object(live, "contract", lambda: start),
         patch.object(
             live, "Remote", lambda where, log: Remote(where, log, local_fixture=repo)
@@ -149,13 +156,14 @@ def exercise(folder, phase="solo"):
             return
         if phase == "read":
             run(4, 0)
+            run(5, 0, mode="disk")
             _, log = official.read()
             check(
                 log.targets == 880640 + 4096
                 and log.step == 868
                 and log.seen["2"] == log.seen["3"] == 2
             )
-            for i in (2, 3, 4):
+            for i in (2, 3, 4, 5):
                 net, opt, cp = io.restore(
                     folder / "work" / f"rank-{i:02d}" / io.LOCAL, folder / "cache", log
                 )
@@ -165,14 +173,14 @@ def exercise(folder, phase="solo"):
                     and io.optimizer_hash(opt) == log.optimizer
                 )
             print(
-                "Shared branch reached two global steps, four distinct minibatches and three bit-identical copies"
+                "Shared branch reached two global steps, four distinct minibatches and four bit-identical copies"
             )
             return
-        run(2, 2)
-        run(3, 1, True)
-        run(2, 1)
+        run(2, 2, mode=memory)
+        run(3, 1, True, "recompute" if memory == "disk" else "full")
+        run(2, 1, mode=memory)
         run(4, 0)
-        run(3, 0)
+        run(3, 0, mode=memory)
         head, log = official.read()
         check(log.targets == 880640 + 4096 and log.step == 870)
         check((log.seen["2"], log.seen["3"]) == (3, 1))
@@ -222,9 +230,13 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--group", action="store_true")
     p.add_argument("--pair", action="store_true")
+    p.add_argument("--paged", action="store_true")
     args = p.parse_args()
     with tempfile.TemporaryDirectory() as temp:
-        (group_test if args.group or args.pair else exercise)(Path(temp))
+        if args.group or args.pair:
+            group_test(Path(temp))
+        else:
+            exercise(Path(temp), memory="disk" if args.paged else "full")
         if args.pair:
             for phase in ("pair0", "pair1"):
                 torch.multiprocessing.spawn(

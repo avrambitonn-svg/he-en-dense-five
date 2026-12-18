@@ -112,6 +112,8 @@ class DiskMean:
 
 
 def replay_group(net, native, rows, j, lr, layout, folder):
+    from paged_cpu import Paged
+
     n = len(rows)
     check(2 <= n <= 15 and all(t.shape == rows[0].shape for t in rows))
     need = 4 * net.count() + (128 << 20)
@@ -124,8 +126,16 @@ def replay_group(net, native, rows, j, lr, layout, folder):
         values = []
         for k, data in enumerate(rows):
             mean = DiskMean(native, Path(tmp), n, k)
-            values.append(
-                backward_tape(net, data[:, :-1], data[:, 1:], mean, layout=layout)
-            )
-        check(set(native.trace) == {key for key, _ in net.named_parameters()})
+            if isinstance(net, Paged):
+                values.append(net.step(native, data, j, layout, lr, sink=mean)["loss"])
+            else:
+                values.append(
+                    backward_tape(net, data[:, :-1], data[:, 1:], mean, layout=layout)
+                )
+        keys = (
+            net.keys
+            if isinstance(net, Paged)
+            else {key for key, _ in net.named_parameters()}
+        )
+        check(set(native.trace) == keys)
     return sum(values) / n
