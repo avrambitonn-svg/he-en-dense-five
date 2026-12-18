@@ -10,6 +10,8 @@
 
 [חלוקת שכבות לשני תהליכים וניסוי מיזוג של חמישה עותקים](reports/parallel.md)
 
+[בדיקת חיסכון בזיכרון על המודל המלא](reports/memory.md) · [חתימות ותוצאות לכל צעד](reports/memory.csv)
+
 ## אימון ישיר ללא מיזוג ידני
 
 **לעובד חדש שמורשה לכתוב במאגר** יש לקרוא קודם את [ההוראות לאימון הישיר](LIVE.md) ואת [שרשור התיאום](https://github.com/avrambitonn-svg/he-en-dense-five/issues/2). אחרי התקנת התלויות מפעילים `python live.py N` עם מספר העובד. [הגרסה המשותפת](https://github.com/avrambitonn-svg/he-en-dense-five/blob/live/866-v1/state.json) מתעדכנת בכל פרסום מוצלח. אפשר לצפות בה דרך `python live.py --status`.
