@@ -1,0 +1,150 @@
+"""Portable, byte-checked numeric snapshots. Retain the old file until verification."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import shutil
+import tempfile
+import zipfile
+
+import zstandard as zs
+from safetensors.torch import save as safebytes
+
+from fiveio import (
+    PART,
+    canonical,
+    check,
+    delta,
+    digest,
+    inspect_zip,
+    name,
+    parent_blocks,
+    read,
+    restored,
+    spec,
+    undo,
+)
+from live_fingerprint import optimizer_hash, weights_hash
+from live_inputs import DOC, get_anchor
+from live_ledger import Ledger, hexdigest
+from weights import optimizer_bytes, pieces, split_stream, stream_to_model
+
+LOCAL = "state.zip"
+
+
+def starting(cache, origin):
+    item = read(DOC)
+    path = get_anchor(cache, item)
+    _, parent, assignment = spec(1)
+    with zipfile.ZipFile(path) as z:
+        r, raw = inspect_zip(z, 1, assignment, parent, True)
+        check(
+            r["weights_sha256"] == origin["weights"] and not r.get("local_simulation")
+        )
+        state = optimizer_bytes(raw)
+        check(optimizer_hash(state) == origin["optimizer"])
+        net = stream_to_model(restored(parent, z, r, cache))
+    return net, state, Ledger(origin)
+
+
+def local_meta(z, base):
+    expected = [name(i) for i in range(len(base["parts"]))] + [
+        "optimizer.safetensors",
+        "events.jsonl",
+        "state.json",
+    ]
+    check(sorted(z.namelist()) == sorted(expected))
+    for entry in z.infolist():
+        cap = 4096 if entry.filename == "state.json" else (PART + (1 << 20))
+        check(
+            entry.compress_type == zipfile.ZIP_STORED
+            and entry.file_size == entry.compress_size
+            and 0 <= entry.file_size <= cap
+            and entry.flag_bits == 0
+            and not entry.extra
+        )
+    return json.loads(z.read("state.json"))
+
+
+def restore(path, cache, current):
+    _, base, _ = spec(1)
+    check(
+        path.is_file()
+        and not path.is_symlink()
+        and path.stat().st_size <= base["weights_bytes"] + (150 << 20)
+    )
+    with zipfile.ZipFile(path) as z:
+        summary = local_meta(z, base)
+        archived = summary.pop("archive_model_sha256")
+        check(hexdigest(archived))
+        prior = Ledger(current.origin, z.read("events.jsonl"))
+        check(
+            summary == prior.state() and current.extension_of(prior),
+            "Local cache belongs to a different model history",
+        )
+        state = optimizer_bytes(z.read("optimizer.safetensors"))
+        check(optimizer_hash(state) == prior.optimizer)
+        required = {"weights_sha256": archived}
+        net = stream_to_model(restored(base, z, required, cache))
+    check(
+        (weights_hash(net) if prior.events else archived) == prior.weights,
+        "Snapshot weights differ from shared tip",
+    )
+    return net, state, prior
+
+
+def snapshot(path, cache, net, state, log):
+    # Encoded against 866 for size only. The logical parent is the ledger head.
+    _, base, _ = spec(1)
+    parent = path.parent
+    check(
+        not path.is_symlink()
+        and shutil.disk_usage(parent).free >= base["weights_bytes"] + (160 << 20),
+        "Provide at least 3.1 GiB of free disk for the atomic snapshot",
+    )
+    check(optimizer_hash(state) == log.optimizer)
+    raw = safebytes(state)
+    check(optimizer_hash(optimizer_bytes(raw)) == log.optimizer)
+    comp = zs.ZstdCompressor(level=2, write_checksum=True)
+    with tempfile.TemporaryDirectory(dir=parent) as tmp:
+        candidate = type(path)(tmp) / "new.zip"
+        h = hashlib.sha256()
+        with zipfile.ZipFile(candidate, "x", compression=zipfile.ZIP_STORED) as z:
+            for i, (old, new) in enumerate(
+                zip(parent_blocks(base, cache), split_stream(pieces(net)), strict=True)
+            ):
+                check(len(old) == len(new))
+                encoded = delta(old, new, comp)
+                check(undo(old, encoded) == new)
+                h.update(new)
+                z.writestr(name(i), encoded)
+            check(
+                (weights_hash(net) if log.events else h.hexdigest()) == log.weights,
+                "Model bytes differ from committed weights",
+            )
+            z.writestr("optimizer.safetensors", raw)
+            z.writestr("events.jsonl", log.body)
+            summary = {**log.state(), "archive_model_sha256": h.hexdigest()}
+            z.writestr("state.json", canonical(summary))
+        with zipfile.ZipFile(candidate) as z:
+            check(local_meta(z, base) == summary and z.testzip() is None)
+            check(
+                z.read("events.jsonl") == log.body
+                and z.read("optimizer.safetensors") == raw
+            )
+        with candidate.open("rb") as f:
+            os.fsync(f.fileno())
+        os.replace(candidate, path)
+        d = os.open(parent, os.O_RDONLY | os.O_DIRECTORY)
+        try:
+            os.fsync(d)
+        finally:
+            os.close(d)
+    return {
+        "step": log.step,
+        "targets": log.targets,
+        "bytes": path.stat().st_size,
+        "sha256": digest(path),
+    }

@@ -1,5 +1,7 @@
 # Public training material and attribution
 
+The shared continuation files are listed in `continuation/index.json`. Each numbered file `cNN.safetensors` has a matching `cNN.sources.json` containing the source identifiers for each pair, with English first, and the attribution for each identifier. The first two continuations use the same credited book collections and Hebrew articles as the first round. The next four use historical English and Hebrew books and encyclopedia articles in both languages. The transformation and license notes below apply to these continuation files as well.
+
 The data in this repository are selected text windows for one bilingual research run. Each pair has 129 English token IDs followed by 129 Hebrew token IDs, in separate rows. The first token in a row supplies initial context. The 128 remaining positions are training targets. Each worker has 4,096 pairs.
 
 ## Finding the authors of any window

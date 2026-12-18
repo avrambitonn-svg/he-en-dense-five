@@ -1,0 +1,257 @@
+{
+  "base": "93e0799edab5ba5392c49f6a6bb12010c55e84e222807fdde853f5edcc873dee",
+  "bytes": 1615518551,
+  "count": 1024,
+  "optimizer": "f1a35402f60d8ef385ca7fcf7eccf3ebbeb55f62e4da48e66360ae929661429a",
+  "parts": [
+    {
+      "bytes": 33554432,
+      "name": "direct-000.bin",
+      "sha256": "baa46d8719ec8e7be1805b551a9f31e786c7fe7238162fcd43c646a23045bd93"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-001.bin",
+      "sha256": "1c48fe2f96b823ed0ed99f73810bff6ce1184e18309a51ecd233c5858182e074"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-002.bin",
+      "sha256": "d4fd342d447119df76990dddc6831d06475bfd921f80a5aafa444904d82f6a3d"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-003.bin",
+      "sha256": "2aacbda81d3c12e854007ac1be38e224280fd68c9d30702cbe1d59113998693d"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-004.bin",
+      "sha256": "c11e16633bae702e574f0884a2f7f268816a3a008bfd32ef20b9120385a795a4"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-005.bin",
+      "sha256": "3ad2eedc3696f3680ed8e6fb49679e4bcc37b0eab29b7428049a69bbf007e67f"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-006.bin",
+      "sha256": "bee5635030919a2de1679c59e08ee9637b8f9df817553a0c1ab2b226faed51b9"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-007.bin",
+      "sha256": "00f9b111e1f7b9410019a5b39c68f873492cf1b2771aee3ae3e41150f072a599"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-008.bin",
+      "sha256": "fea6ff0450a6f31a06fb166b0d68121da5628b555551537ceab76c494ce002a9"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-009.bin",
+      "sha256": "5cf7e618b6e594a743a58d75692db130c5a3a43846202f6bf6cde38ffc306d35"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-010.bin",
+      "sha256": "610603c40ea9d382c2e67fa07c760c74219f25603724cad367a2c73b318aaad5"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-011.bin",
+      "sha256": "08996fafa9e5432312489f1917f603c0a93ea829ca9e195fea46326f671e59a8"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-012.bin",
+      "sha256": "2f4bc58a4059657f099944a4cb48d7060464014a03cd009a15da185ee2d29e2c"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-013.bin",
+      "sha256": "911c4c0164f849c1db0ed1a729599512e7688c031a343baf24f8cfca0255e1d6"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-014.bin",
+      "sha256": "3ec486721f2188a1691efcb5dedbe33c32fbe91a59f2c9dc57d44bb5b78335df"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-015.bin",
+      "sha256": "33bcd5fe832b3723fdae5a13b881cc3f0f5164ee176f794a5f063edc30139ff0"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-016.bin",
+      "sha256": "f2141844897abb918fd7bfc71dd0188af445877180598f7d31de53dfad589335"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-017.bin",
+      "sha256": "891c67457f73293b3a7301c3240eed0466e57392fe8b7ff9df9863a048c88478"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-018.bin",
+      "sha256": "978be03f17683e3e54e7264d6b32e3398ed20c06bbe44028f92894c421764c46"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-019.bin",
+      "sha256": "aa8ebe7bfc029caf9a2d62a00a28a23a2d9c56462aa3cf406c86a403b2a99ae8"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-020.bin",
+      "sha256": "23cad297a41b18c90a710b327cf3dac4c7a957a38a5a9b3aa3daf8203b875546"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-021.bin",
+      "sha256": "077b6cbae4a12149dee941b060069c0a22ff5ff6c739efb3147ebf47c9827191"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-022.bin",
+      "sha256": "6378d4a1b9f0034a6f88e2b5a7f81d49d13114e4826f7eb202c31af5bd4cac83"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-023.bin",
+      "sha256": "bf52c3e1f8e960f2162c7c083a589091e77f37198c288556437f5abc80e20e48"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-024.bin",
+      "sha256": "f3743acd7f4333a66170a4fa71afc74b626a8e68277fe9d6948c3bd56539c01e"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-025.bin",
+      "sha256": "775ff53048022d60d3767280da0ffb68b9c8f4ea623ff102bb66dbb0ae142a7a"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-026.bin",
+      "sha256": "331d1ff0b6d8fc15b237359ef4874dac38fbc2ad8731c7618afd44f80ab8d31a"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-027.bin",
+      "sha256": "550de1350a79c491bf1f8eeb71342762ce0ba709136053e2e6c801be4125453a"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-028.bin",
+      "sha256": "030bee2f9daf9789a1f674fef30c967a50f6ee107b3c7ae67e9fe405ccd39a46"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-029.bin",
+      "sha256": "69996c62959a848cbb10cb8a3768f416f05a8a4c0b06e1a4322c5eb3814411a4"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-030.bin",
+      "sha256": "767515edf10ad6a24060fd8041908c8014beaa4e13935c45acc1da3de20201ec"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-031.bin",
+      "sha256": "51924b005bf9fe7d3261a95513329077735955de963862e6e9ac99d48d042b45"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-032.bin",
+      "sha256": "56b64938a3456eb0049d63ac1488108abd7cc75b7fbb6f77c3103e3c832d5c5d"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-033.bin",
+      "sha256": "9b76ac36f1960ccc247bc9c3be9a64fc350ca3e62aa3efaf80b995b97afe373b"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-034.bin",
+      "sha256": "a15e8fb3e8c6c0546cbd01a2e043b77b1ccdf10110faf6cf9880186a95ec521c"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-035.bin",
+      "sha256": "7773a83d3258eace50f49d28c5a0efeea2fca7d82c6bab44b9d02730cc6e02a1"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-036.bin",
+      "sha256": "3372bdab15434ce046ded41431b16054a98cd68dd497b200711ff4437c17396a"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-037.bin",
+      "sha256": "68432f2b34adcb279de38f6f230ad2e917f8a6e602f05a8547b5edc7f2c87f1b"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-038.bin",
+      "sha256": "322bf8f7fd8c2645f962084bdf6bc1b9060475915aad300dce769364d288d34d"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-039.bin",
+      "sha256": "72747db490ad0c95ce444d5daaa19750bc347cafa5ef5c7a4f7330c41d94c754"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-040.bin",
+      "sha256": "88a5567a11da348110427f973ba3653420d735560802c918ba49feadb036c39e"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-041.bin",
+      "sha256": "837852b16a7048a197b8d70ee92ec64fe8e6791afe3c16d01816a6e2c95f185a"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-042.bin",
+      "sha256": "9109e995cdb2db2ee51ce63dc97f6a4e64bf1e42934b8182202bd0bb0d7b111b"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-043.bin",
+      "sha256": "84d097d864d1396f67d72dde64f73ba2eb177c43264de5279521a3b8000c6480"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-044.bin",
+      "sha256": "b805670e5e7ad7f71c32bf62a25b6dc6c02c116c377e67474d1f2757e22e88d5"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-045.bin",
+      "sha256": "b2e822d5da69ebc966d949bfb9634bfd8446f987accab4cf2ee21ddad8aeb4d7"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-046.bin",
+      "sha256": "3e8a2a23e521f8edb44a89e72555b93aa764bd1302b0d5789c5dbb72c5f2ba59"
+    },
+    {
+      "bytes": 33554432,
+      "name": "direct-047.bin",
+      "sha256": "363f57ea3d68252830e8ca0b4a0b3ab409bf1f21788b70a9689702201f5b5fcb"
+    },
+    {
+      "bytes": 4905815,
+      "name": "direct-048.bin",
+      "sha256": "fc70ad236c4fd408e569a4da07e99cd7de7b92b949453f7478af1db304cbad2e"
+    }
+  ],
+  "revision": "e2d6f01c6a852eac18693b6dcff4a685e3e5581e",
+  "sha256": "e44fa4761296b61fa9f6d2f28d73c1da2b092a3aa842f984d7405329cbf2b1f4",
+  "weights": "e4869511d3e3655bb977ba53ed3d5c06e3710702a6f9e8ec1e93f4b521b1b862",
+  "worker": 1
+}

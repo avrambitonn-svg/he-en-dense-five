@@ -1,0 +1,61 @@
+{
+  "blocks": [
+    {
+      "block": 10,
+      "bytes": 4227160,
+      "credits_sha256": "027041bbddadf0e14454f105da35eaf440d028f4d95cf199bb709f8d317d82cb",
+      "name": "c10.safetensors",
+      "sha256": "6e5355b1f21701f3be9aa974b10696c55bf32539e879d0f2d37c289e08191717",
+      "target_digest": "d4f4026de05872eb17266b7d2ebc4ef5704284e496ce56bf106558bd37ce1199",
+      "targets": 1048576
+    },
+    {
+      "block": 11,
+      "bytes": 4227160,
+      "credits_sha256": "abe88594d2ca59f80a6b285efad987156f348b5a67b9eee4c94ddd37922763f6",
+      "name": "c11.safetensors",
+      "sha256": "362bfb1f3485a34799ebaf4fe7ee83fe4ecd0edb2e40d37bc40cd01c889c5415",
+      "target_digest": "6676e905b28c14b25db0f84a8c730855f6747a2a06618f3969f2734b9b183166",
+      "targets": 1048576
+    },
+    {
+      "block": 16,
+      "bytes": 4227160,
+      "credits_sha256": "bc0a510c55f449e9c20e4288ec07b6c7c6b80f00a8e10aa6f44a1ef97462e615",
+      "name": "c16.safetensors",
+      "sha256": "e2ff5d49f5267b0760835a24565e939ae79d1c3dee84d59ebeb5d14cac08b188",
+      "target_digest": "ed9d5ed78830fa063b732c486e6a4ef2683ff76cca8877238adbd616e9330037",
+      "targets": 1048576
+    },
+    {
+      "block": 17,
+      "bytes": 4227160,
+      "credits_sha256": "d4d6b4dcf16bdac95c3769b3fa2085975bfd3749f4e9f4b087ef76986fd2d59a",
+      "name": "c17.safetensors",
+      "sha256": "9261b2743a8f65c25b862d95f67c134fc108a9451215f01ce35e79f65054e6aa",
+      "target_digest": "472ed7fce3f47e4c79cc1cd0d7b1f2452e682062c37111f2be4c2bba8408739a",
+      "targets": 1048576
+    },
+    {
+      "block": 18,
+      "bytes": 4227160,
+      "credits_sha256": "95c8f0f384f3fc06ab0e9ae6fb171db1b8f1429a6c8c86b6e4900a5bfe341f7a",
+      "name": "c18.safetensors",
+      "sha256": "87cf0e023fb26e9a85b6c8960e823873d1fbbc97820ec84feace00567ef0f1eb",
+      "target_digest": "906bfcec42e2d224432cf56879346fe4a08f184f4cb1bb62ee3e2f3849da588b",
+      "targets": 1048576
+    },
+    {
+      "block": 19,
+      "bytes": 4227160,
+      "credits_sha256": "078427ee84145b3b5197d8cba74ad80edd7186fe4e5a606b4f09e6520b3253ee",
+      "name": "c19.safetensors",
+      "sha256": "22ff8f582dc53baad652fbbb29ac04e6ac6023b48d5c3fe17c66e722c5e0cde9",
+      "target_digest": "5666e6cfde1547104569374d490ba5ab7bf73efb5457fc109b6ee7b336d7e517",
+      "targets": 1048576
+    }
+  ],
+  "schema": 1,
+  "tokenizer_sha256": "3fd895fbb7a03504f4b0db7d42bf78ca84d4001d1af44bfc7b8626141f679efc",
+  "worker": 1
+}
