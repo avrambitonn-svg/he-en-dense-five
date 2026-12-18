@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import subprocess
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import redirect_stdout
@@ -12,6 +13,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import live
+import live_ledger
 from fiveio import canonical, sha
 from live_ledger import PAGE, REF, Ledger, Remote, git, pages
 
@@ -162,6 +164,32 @@ def exercise(tmp):
         ok and pages(final)["events-000001.jsonl"] == pages(log)["events-000001.jsonl"]
     )
     assert a.read(log)[1].body == final.body
+    # No proposal should be lost on a transient RPC failure. If the server
+    # committed but the response was lost, reading the remote confirms it once.
+    rev, log = a.read()
+    for lose_ack in (False, True):
+        calls = []
+
+        def interrupted(where, *args, lose_ack=lose_ack, calls=calls, **kw):
+            if args[0] == "push":
+                calls.append(args[-1])
+                if len(calls) == 1:
+                    if lose_ack:
+                        git(where, *args, **kw)
+                        raise subprocess.TimeoutExpired(["git", "push"], 1)
+                    return subprocess.CompletedProcess(
+                        ["git"], 128, b"", b"RPC failed: HTTP 503"
+                    )
+            return git(where, *args, **kw)
+
+        step = log.step
+        with patch.object(live_ledger, "git", interrupted):
+            rev, log, ok = a.submit(rev, log, event(log, 9))
+        assert ok and log.step == step + 1 and len(calls) == (1 if lose_ack else 2)
+        assert len(set(calls)) == 1 and c.read()[1].body == log.body
+    assert not live_ledger.transient(
+        subprocess.CompletedProcess(["git"], 128, b"", b"HTTP 403")
+    )
     print("Sealed pages, tail rollover and fresh-reader reconstruction OK")
     print(
         "CAS collision, retry, interrupted acknowledgements, group accounting, and",

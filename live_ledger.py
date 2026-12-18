@@ -186,6 +186,43 @@ class Ledger:
         return self.origin == prior.origin and self.body.startswith(prior.body)
 
 
+def transient(p):
+    """Do not retry permission denials, rate limits or non-fast-forwards."""
+    if p is None:
+        return True
+    if not p.returncode:
+        return False
+    detail = (p.stderr or b"").lower()
+    denied = (
+        b"authentication",
+        b"permission",
+        b"denied",
+        b"401",
+        b"403",
+        b"429",
+        b"rate limit",
+        b"non-fast-forward",
+        b"rejected",
+        b"not found",
+    )
+    if any(word in detail for word in denied):
+        return False
+    return p.returncode == 128 or any(
+        word in detail
+        for word in (
+            b"timed out",
+            b"connection reset",
+            b"unable to access",
+            b"rpc failed",
+            b"early eof",
+            b"unexpected disconnect",
+            b"502",
+            b"503",
+            b"504",
+        )
+    )
+
+
 def git(where, *args, data=None, allow_error=False, timeout=100):
     # No remote credentials appear in the command or in application logs.
     env = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_NO_REPLACE_OBJECTS": "1"}
@@ -203,29 +240,39 @@ def git(where, *args, data=None, allow_error=False, timeout=100):
         # Use the machine's existing GitHub CLI session as a fallback. Do
         # not change global Git settings or print credentials.
         helper = ["-c", "credential.https://github.com.helper=!gh auth git-credential"]
-    p = subprocess.run(
-        [
-            "git",
-            "-c",
-            "user.name=Shared training",
-            "-c",
-            "user.email=train@localhost",
-            "-c",
-            "core.hooksPath=/dev/null",
-            "-c",
-            "gc.auto=0",
-            "-c",
-            "commit.gpgsign=false",
-            *helper,
-            *args,
-        ],
-        input=data,
-        check=False,
-        cwd=where,
-        env=env,
-        capture_output=True,
-        timeout=timeout,
-    )
+    readonly = args[0] in ("fetch", "ls-remote") or "--dry-run" in args
+    attempts = 3 if readonly and REMOTE in args else 1
+    for n in range(attempts):
+        try:
+            p = subprocess.run(
+                [
+                    "git",
+                    "-c",
+                    "user.name=Shared training",
+                    "-c",
+                    "user.email=train@localhost",
+                    "-c",
+                    "core.hooksPath=/dev/null",
+                    "-c",
+                    "gc.auto=0",
+                    "-c",
+                    "commit.gpgsign=false",
+                    *helper,
+                    *args,
+                ],
+                input=data,
+                check=False,
+                cwd=where,
+                env=env,
+                capture_output=True,
+                timeout=timeout,
+            )
+        except subprocess.TimeoutExpired:
+            if n + 1 == attempts:
+                raise
+            continue
+        if not transient(p):
+            break
     if not allow_error:
         check(
             p.returncode == 0,
@@ -421,29 +468,40 @@ class Remote:
             .strip()
         )
         check(hexdigest(commit, 40))
-        try:
-            attempt = git(
-                self.where,
-                "push",
-                "--porcelain",
-                self.url,
-                commit + ":" + REF,
-                allow_error=True,
+        for n in range(3):
+            try:
+                attempt = git(
+                    self.where,
+                    "push",
+                    "--porcelain",
+                    self.url,
+                    commit + ":" + REF,
+                    allow_error=True,
+                )
+            except subprocess.TimeoutExpired:
+                attempt = None
+            if attempt is not None and attempt.returncode == 0:
+                self.last = commit, files["state.json"]
+                return commit, record, True
+            # Retry only the exact same immutable commit, only if the remote
+            # still points to its parent. Never create a new step after a lost ACK.
+            if prev is None and not git(
+                self.where, "ls-remote", "--heads", self.url, REF
+            ):
+                check(transient(attempt), "Cannot create the shared branch")
+                continue
+            remote, seen = self.read()
+            if seen.extension_of(record):
+                return remote, seen, True
+            if remote != prev:
+                return remote, seen, False
+            check(
+                transient(attempt),
+                "Publication rejected. A repository writer is required.",
             )
-        except subprocess.TimeoutExpired:
-            attempt = None
-        if attempt is not None and attempt.returncode == 0:
-            self.last = commit, files["state.json"]
-            return commit, record, True
-        # A disconnect after acceptance must not cause the update to be submitted twice.
-        remote, seen = self.read()
-        if seen.extension_of(record):
-            return remote, seen, True
-        check(
-            prev is not None and remote != prev,
-            "Publication rejected. A repository writer is required.",
+        raise RuntimeError(
+            "Publication not confirmed. Check the shared head before resuming."
         )
-        return remote, seen, False
 
     def initialize(self):
         check(
