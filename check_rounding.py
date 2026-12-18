@@ -7,6 +7,7 @@ No corpus, weights, Git access, downloads, network or retained updates.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import statistics
@@ -24,13 +25,11 @@ def equal(a, b):
     )
 
 
-def parity():
+def parity(reverse=False):
     import torch
 
     from dense_fast import Native
 
-    torch.set_num_threads(4)
-    torch.set_num_interop_threads(1)
     scanned = native_lane.diagnostic()
     a, b = (scanned["cases"][k] for k in ("control", "last_only"))
     assert all(
@@ -70,7 +69,7 @@ def parity():
                     )
                 order = [(old, x, "reference"), (new, y, "vector")]
                 times = {}
-                for op, w, k in order if it % 2 == 0 else order[::-1]:
+                for op, w, k in order if it % 2 == int(reverse) else order[::-1]:
                     op.start(it + 1891, 6e-5)
                     t = perf_counter()
                     op.put("matrix", w, grad)
@@ -105,6 +104,7 @@ def parity():
         json.dumps(
             {
                 "verified_pairs": n,
+                "large_first": "reference" if reverse else "vector",
                 "large_median_ratio": ratio,
                 "large_pairs": len(stable),
                 "credited_targets": 0,
@@ -112,6 +112,34 @@ def parity():
             }
         )
     )
+    return stable, [(v["changes"], v["rms"]) for r in records for v in r["passes"]]
+
+
+def run(both):
+    import torch
+
+    torch.set_num_threads(4)
+    torch.set_num_interop_threads(1)
+    a, x = parity()
+    if both:
+        # Recreate the same matrices and gradients with only the order swapped.
+        b, y = parity(True)
+        assert x == y and len(a) == len(b) == 12
+        left = sum(q["reference"] for q in a + b)
+        right = sum(q["vector"] for q in a + b)
+        print(
+            json.dumps(
+                {
+                    "verified_pairs": len(x) + len(y),
+                    "large_pairs": len(a + b),
+                    "large_reference_s": left,
+                    "large_vector_s": right,
+                    "large_pooled_ratio": left / right,
+                    "credited_targets": 0,
+                    "whole_model_speed": None,
+                }
+            )
+        )
 
 
 if __name__ == "__main__":
@@ -124,4 +152,10 @@ if __name__ == "__main__":
         OMP_WAIT_POLICY="PASSIVE",
         OPENBLAS_NUM_THREADS="1",
     )
-    parity()
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--both-orders",
+        action="store_true",
+        help="Repeat the same inputs in reverse order to reduce timing bias",
+    )
+    run(p.parse_args().both_orders)
