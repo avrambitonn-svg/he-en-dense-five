@@ -18,8 +18,10 @@ import live_inputs
 import live_ledger
 import live_store as io
 import paged_cpu
+import recent_snapshot
 import train
 from check_live import origin
+from check_recent import fixture
 from fiveio import check, sha
 from gated import FULL, FullDense
 from live_ledger import Ledger, Remote, git
@@ -72,6 +74,7 @@ def exercise(folder, phase="solo", memory="full"):
             super().__init__(folder, config)
 
     with (
+        patch.object(recent_snapshot, "PIN", None),
         patch.object(paged_cpu, "Paged", TinyPages),
         patch.object(live, "contract", lambda: start),
         patch.object(
@@ -99,6 +102,11 @@ def exercise(folder, phase="solo", memory="full"):
             import live_pair
             from staged_cpu import load_local
 
+            reading = phase == "pair_recent"
+            if reading:
+                recent_snapshot.DOC = folder / "mock-recent.json"
+                recent_snapshot.PIN = sha(recent_snapshot.DOC.read_bytes())
+
             def from_anchor(net, cache, origin, path):
                 check(phase == "pair0", "Expected a local stage checkpoint on restart")
                 load_local(
@@ -108,24 +116,27 @@ def exercise(folder, phase="solo", memory="full"):
                 )
                 return {}
 
-            with patch.multiple(
-                live_pair,
-                FULL=config,
-                contract=lambda: start,
-                dataset=sample,
-                fetch=lambda *args: None,
-                get_anchor=lambda *args: None,
-                DOC=live.ROOT / "training.json",
-                start=from_anchor,
+            with (
+                patch.object(live_pair, "spec", io.spec),
+                patch.multiple(
+                    live_pair,
+                    FULL=config,
+                    contract=lambda: start,
+                    dataset=sample,
+                    fetch=lambda *args: None,
+                    get_anchor=lambda *args: None,
+                    DOC=live.ROOT / "training.json",
+                    start=from_anchor,
+                ),
             ):
                 live_pair.main(
                     SimpleNamespace(
-                        name="5",
+                        name="7" if reading else "5",
                         steps=2 if phase == "pair0" else 1,
                         every=2,
                         split=10,
                         anchor_cache=None,
-                        verify=False,
+                        verify=reading,
                         save_every=2,
                         pull=False,
                         kernel=live.KERNELS[0 if phase == "pair0" else 1],
@@ -156,8 +167,9 @@ def exercise(folder, phase="solo", memory="full"):
             return
         if phase == "read":
             run(4, 0)
-            run(5, 0, mode="disk")
             _, log = official.read()
+            with fixture(folder, log, folder / "work" / "rank-02" / io.LOCAL):
+                run(5, 0, mode="disk")
             check(
                 log.targets == 880640 + 4096
                 and log.step == 868
@@ -178,8 +190,16 @@ def exercise(folder, phase="solo", memory="full"):
             return
         run(2, 2, mode=memory)
         run(3, 1, True, "recompute" if memory == "disk" else "full")
+        _, prior = official.read()
         run(2, 1, mode=memory)
-        run(4, 0)
+        # Skip three steps. The last step must be independently replayed.
+        with (
+            fixture(folder, prior, folder / "work" / "rank-03" / io.LOCAL),
+            patch.object(
+                io, "starting", side_effect=AssertionError("Unexpected full replay")
+            ),
+        ):
+            run(4, 0, mode=memory)
         run(3, 0, mode=memory)
         head, log = official.read()
         check(log.targets == 880640 + 4096 and log.step == 870)
@@ -238,7 +258,7 @@ if __name__ == "__main__":
         else:
             exercise(Path(temp), memory="disk" if args.paged else "full")
         if args.pair:
-            for phase in ("pair0", "pair1"):
+            for phase in ("pair0", "pair1", "pair_recent"):
                 torch.multiprocessing.spawn(
                     collective, args=(Path(temp), phase), nprocs=2, join=True
                 )

@@ -67,7 +67,10 @@ def local_meta(z, base):
         "events.jsonl",
         "state.json",
     ]
-    check(sorted(z.namelist()) == sorted(expected))
+    check(
+        sorted(z.namelist()) == sorted(expected),
+        f"Wrong numeric snapshot members. Found {len(z.namelist())}, expected {len(expected)}.",
+    )
     for entry in z.infolist():
         cap = 4096 if entry.filename == "state.json" else (PART + (1 << 20))
         check(
@@ -80,24 +83,33 @@ def local_meta(z, base):
     return json.loads(z.read("state.json"))
 
 
-def restore(path, cache, current, *, into=None):
-    _, base, _ = spec(1)
+def verify_path(path, base):
     check(
         path.is_file()
         and not path.is_symlink()
         and path.stat().st_size <= base["weights_bytes"] + (150 << 20)
     )
+
+
+def verified_contents(z, base, current):
+    summary = local_meta(z, base)
+    archived = summary.pop("archive_model_sha256")
+    check(hexdigest(archived))
+    prior = Ledger(current.origin, z.read("events.jsonl"))
+    check(
+        summary == prior.state() and current.extension_of(prior),
+        "Local cache belongs to a different model history",
+    )
+    state = optimizer_bytes(z.read("optimizer.safetensors"))
+    check(optimizer_hash(state) == prior.optimizer)
+    return archived, state, prior
+
+
+def restore(path, cache, current, *, into=None):
+    _, base, _ = spec(1)
+    verify_path(path, base)
     with zipfile.ZipFile(path) as z:
-        summary = local_meta(z, base)
-        archived = summary.pop("archive_model_sha256")
-        check(hexdigest(archived))
-        prior = Ledger(current.origin, z.read("events.jsonl"))
-        check(
-            summary == prior.state() and current.extension_of(prior),
-            "Local cache belongs to a different model history",
-        )
-        state = optimizer_bytes(z.read("optimizer.safetensors"))
-        check(optimizer_hash(state) == prior.optimizer)
+        archived, state, prior = verified_contents(z, base, current)
         required = {"weights_sha256": archived}
         net = read_weights(restored(base, z, required, cache), archived, into)
     check(

@@ -269,6 +269,7 @@ def work(args, where, ranks, link, prior, pages):
     from fetch import fetch
     from live_store import LOCAL, restore, snapshot, starting
     from paged_cpu import Paged
+    from recent_snapshot import obtain, select
 
     torch.set_num_threads(4)
     if torch.get_num_interop_threads() != 1:
@@ -319,6 +320,15 @@ def work(args, where, ranks, link, prior, pages):
             into = pages.enter_context(Paged(where if mode == "disk" else None))
         if local_path.exists():
             net, state, local = restore(local_path, args.cache, current, into=into)
+        elif recent is not None:
+            net, state, local = restore(archive, args.cache, current, into=into)
+            check(local.state() == recent[1].state())
+            show(
+                phase="snapshot_start",
+                step=local.step,
+                targets=local.targets,
+                credited=0,
+            )
         else:
             net, state, local = starting(args.cache, current.origin, into=into)
         opt = optimizer(state)
@@ -326,9 +336,16 @@ def work(args, where, ranks, link, prior, pages):
         atomic(seen_path, local.body)
         return net, opt, local, lag
 
+    recent = (
+        None
+        if local_path.exists()
+        else select(head, from_origin=getattr(args, "from_origin", False))
+    )
     with FileLock(str(args.cache.absolute()) + ".fetch.lock", timeout=7200):
         fetch(ranks[0], args.cache)
-        if not local_path.exists():
+        if recent is not None:
+            archive = obtain(args.cache, recent)
+        elif not local_path.exists():
             from live_inputs import DOC, get_anchor
 
             get_anchor(args.cache, read(DOC))
@@ -454,6 +471,11 @@ if __name__ == "__main__":
         "--every", type=int, default=1, help="Publish every 1 to 128 complete updates."
     )
     p.add_argument("--save-every", type=int, default=64)
+    p.add_argument(
+        "--from-origin",
+        action="store_true",
+        help="On a fresh work directory, replay the entire history from 1890",
+    )
     p.add_argument(
         "--memory",
         choices=("full", "recompute", "disk"),

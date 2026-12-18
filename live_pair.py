@@ -142,7 +142,22 @@ def checkpoint(path, net, head):
         return saved
 
 
-def load_pair(net, layers, cache, path, head, anchor):
+def from_recent(net, cache, head, path, expected):
+    from live_store import verified_contents, verify_path
+
+    _, base, _ = spec(1)
+    verify_path(path, base)
+    with zipfile.ZipFile(path) as z:
+        archived, state, prior = verified_contents(z, base, head)
+        check(prior.state() == expected.state())
+        source = restored(base, z, {"weights_sha256": archived}, cache)
+        load_local(Blocks(source), net, archived)
+    local = owned(net, state)
+    check(two_stage_hashes(net, local) == (prior.weights, prior.optimizer))
+    return local, prior
+
+
+def load_pair(net, layers, cache, path, head, anchor, recent=None):
     prior = checkpoint(path, net, head)
     tip = torch.tensor(
         list(bytes.fromhex(prior.tip)) if prior else [0] * 32, dtype=torch.uint8
@@ -163,6 +178,11 @@ def load_pair(net, layers, cache, path, head, anchor):
         check(
             two_stage_hashes(net, state) == (prior.weights, prior.optimizer),
             "Stage snapshot mismatch",
+        )
+    elif recent is not None:
+        state, prior = from_recent(net, cache, head, anchor, recent[1])
+        live.show(
+            phase="snapshot_start", step=prior.step, targets=prior.targets, credited=0
         )
     else:
         prior = Ledger(head.origin)
@@ -235,6 +255,8 @@ def execute(stage, local, ranks, count, kernel, folder):
 
 
 def work(args, where, w, link, prior):
+    from recent_snapshot import obtain, select
+
     begin = perf_counter()
     agree(
         identity(
@@ -258,8 +280,14 @@ def work(args, where, w, link, prior):
     check(args.pull or head.remaining([w]), "End of this worker's allocation")
     with FileLock(str(args.cache) + ".fetch.lock", timeout=7200):
         fetch(w, args.cache)
-    with FileLock(str(args.anchor_cache) + ".archive.lock", timeout=7200):
-        anchor = get_anchor(args.anchor_cache, read(DOC))
+    recent = select(head, from_origin=getattr(args, "from_origin", False))
+    agree(recent[1].tip if recent is not None else identity(head.origin))
+    with FileLock(str(args.anchor_cache) + ".fetch.lock", timeout=7200):
+        anchor = (
+            obtain(args.anchor_cache, recent)
+            if recent is not None
+            else get_anchor(args.anchor_cache, read(DOC))
+        )
     path = where / "stage.zip"
     acknowledged = where / "confirmed.jsonl"
     stop = []
@@ -274,7 +302,9 @@ def work(args, where, w, link, prior):
     while True:
         if stage is None:
             net, layers = allocate(FULL, args.split, link.rank)
-            stage, local = load_pair(net, layers, args.cache, path, head, anchor)
+            stage, local = load_pair(
+                net, layers, args.cache, path, head, anchor, recent
+            )
             del net
             lag = 0
             live.show(
@@ -405,6 +435,11 @@ if __name__ == "__main__":
     parser.add_argument("--cache", type=Path, default=CACHE)
     parser.add_argument("--work", type=Path, default=ROOT / "work" / "direct")
     parser.add_argument("--split", type=int, default=10)
+    parser.add_argument(
+        "--from-origin",
+        action="store_true",
+        help="Use 1890 as the fallback if the pair has no common local snapshot",
+    )
     parser.add_argument("--kernel", choices=KERNELS, default=KERNELS[0])
     parser.add_argument("--steps", type=int, default=0)
     parser.add_argument("--every", type=int, default=1)
