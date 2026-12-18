@@ -4,7 +4,7 @@
 
 [**לצפייה במצב העדכני של המודל ובתרומה של כל עובד**](https://github.com/avrambitonn-svg/he-en-dense-five/blob/live/866-v1/README.md)
 
-[מדדי אימון והשוואה ל־Qwen בצעד 2,018](reports/step-2018.md)
+[מדדי אימון והשוואה ל־Qwen בצעד 2,274](reports/step-2274.md)
 
 [תוצאות ניסויי האצה וזיכרון במודל המלא](reports/performance.md) · [טבלת מדידות להורדה](reports/performance.csv)
 
