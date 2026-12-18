@@ -10,6 +10,9 @@ GIB = 2**30
 FULL = 1_543_714_304
 # Linux ru_maxrss in KiB from our complete step 1,891 (one local host).
 RSS_KIB = (8_653_260, 4_758_040, 4_294_740)
+# Independent CPU tests matched against their respective controls.
+# Full run used 122,880 targets, two-stage trial 12,288 and split 11/17.
+SMALL_CHUNK_RSS_KIB = (7_633_244, 3_959_112, 4_097_796)
 WIRE_BYTES = 12_593_024
 
 
@@ -89,9 +92,13 @@ def describe(params, machines, capacity):
             )
     if params == FULL:
         total, left, right = (x / 2**20 for x in RSS_KIB)
+        compact, first, second = (x / 2**20 for x in SMALL_CHUNK_RSS_KIB)
         lines += [
             f"בצעד 1,891 נמדד שיא של {total:.2f} GiB בתהליך מלא.",
             f"כשפיצלנו את אותו צעד לשני תהליכים במחשב אחד, נמדדו {left:.2f} ו־{right:.2f} GiB.",
+            f"בבדיקת 122,880 מטרות עם מקטעי שגיאה קטנים נמדד שיא של {compact:.2f} GiB לעותק מלא.",
+            f"בניסוי עם 12,288 מטרות בחלוקת 11 ו־17 שכבות נמדדו {first:.2f} ו־{second:.2f} GiB לתהליך.",
+            "יש להשאיר זיכרון נוסף למערכת, לטעינת המודל, לשחזור ולשמירות. שיא התהליך אינו דרישת המינימום למחשב.",
             f"בפיצול עברו {WIRE_BYTES:,} בתים לצעד לפני תקורה. בין שני מחשבים דרוש חיבור פרטי ישיר.",
             f"הורדת הבסיס ונקודת ההתחלה מ־GitHub דורשת {known_download() / 1e9:.3f} GB לפני תקורת הרשת.",
             "נדרש גם דיסק לשמירות. לפרויקט הנוכחי מומלצים כ־14 GiB פנויים מראש.",
