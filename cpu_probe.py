@@ -1,8 +1,7 @@
 """Small CPU-only reproducibility probe. Uses synthetic numbers, never model data.
 
-Run once while the CPU is idle: python cpu_probe.py
-Diagnostic run only: python cpu_probe.py --diagnose
-No files, downloads, device identifiers or updates. This is not training.
+Run with --threads 1 and --threads 4 while the CPU is idle.
+Use --diagnose separately. No downloads, host identifiers or updates.
 """
 
 from __future__ import annotations
@@ -16,12 +15,24 @@ from pathlib import Path
 from time import perf_counter, process_time
 
 
-def probe(diagnose=False):
+def usage():
+    f = Path("/sys/fs/cgroup/cpu.stat")
+    if not f.is_file():
+        return {}
+    raw = dict(line.split() for line in f.read_text().splitlines())
+    return {
+        k: int(raw[k])
+        for k in ("usage_usec", "nr_periods", "nr_throttled", "throttled_usec")
+        if k in raw
+    }
+
+
+def probe(diagnose=False, threads=4):
     for k in ("ONEDNN_VERBOSE", "DNNL_VERBOSE", "MKLDNN_VERBOSE"):
         os.environ.pop(k, None)
     os.environ.update(
-        OMP_NUM_THREADS="4",
-        MKL_NUM_THREADS="4",
+        OMP_NUM_THREADS=str(threads),
+        MKL_NUM_THREADS=str(threads),
         OPENBLAS_NUM_THREADS="1",
         OMP_MAX_ACTIVE_LEVELS="1",
         OMP_WAIT_POLICY="PASSIVE",
@@ -32,7 +43,7 @@ def probe(diagnose=False):
         os.environ["ONEDNN_VERBOSE"] = "1"
     import torch
 
-    torch.set_num_threads(4)
+    torch.set_num_threads(threads)
     torch.set_num_interop_threads(1)
     gen = torch.Generator().manual_seed(643891)
 
@@ -74,6 +85,7 @@ def probe(diagnose=False):
     samples = {k: [] for k in pairs}
     warmup = {}
     outputs = {}
+    before = usage()
     with torch.inference_mode():
         for i in range(1 if diagnose else 6):
             names = list(pairs)
@@ -95,6 +107,10 @@ def probe(diagnose=False):
                 else:
                     samples[name].append([round(wall * 1000, 4), round(used * 1000, 4)])
                 del y
+    after = usage()
+    result["cpu_stat_delta_including_warmup"] = {
+        k: after[k] - v for k, v in before.items() if k in after
+    }
     result["output_sha256"] = outputs
     if not diagnose:
         result["unscored_warmup_ms"] = warmup
@@ -118,4 +134,6 @@ def probe(diagnose=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--diagnose", action="store_true")
-    probe(parser.parse_args().diagnose)
+    parser.add_argument("--threads", type=int, choices=(1, 4), default=4)
+    args = parser.parse_args()
+    probe(args.diagnose, args.threads)
