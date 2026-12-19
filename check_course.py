@@ -6,11 +6,11 @@ from collections import Counter
 from unittest.mock import patch
 
 import torch
-
-import live_course as bank
 from check_live import event, expect_error
 from fiveio import ROOT, check, read, sha
 from live_inputs import BLOCKS, _load, contract, dataset, index
+
+import live_course as bank
 from live_ledger import Ledger, identity, progress
 
 
@@ -18,7 +18,10 @@ def boundaries():
     origin = contract()
     check(identity(origin) == bank.ORIGIN)
     log = Ledger(origin)
-    check(log.limit(1) == bank.LIMIT == 21504 and log.remaining([1, 2]) == 1024)
+    check(
+        log.limit(1) == bank.LIMIT == 21504 + 1024 * len(bank.WEEK)
+        and log.remaining([1, 2]) == 1024
+    )
     check(all(log.limit(w) == 1024 for w in range(2, 16)))
     check(log.seen["1"] + 48 * 128 == bank.BOUNDARY)
     early = {**event(log, 1), "reading_sha256": bank.PIN}
@@ -36,7 +39,9 @@ def boundaries():
         old = Ledger(origin, log.body)
         check(old.state() == log.state() and progress(old) == progress(log))
         check(old.remaining([1]) == 0)
-    check(log.remaining([1]) == 14336 and log.material([2], 1) == {})
+    check(
+        log.remaining([1]) == bank.LIMIT - bank.BOUNDARY and log.material([2], 1) == {}
+    )
     log.fork().advance(event(log, 2, 1))
     step = event(log, 1)
     expect_error(lambda: log.fork().advance(step))
@@ -44,7 +49,19 @@ def boundaries():
     expect_error(lambda: log.fork().advance(wrong))
     for _ in range(112):
         log.advance({**event(log, 1, 128), **log.material([1], 128)})
-    check(log.remaining([1]) == 0 and log.targets == origin["targets"] + 1024 * 20480)
+    check(log.seen["1"] == bank.WEEK_BOUNDARY == 21504)
+    check(log.targets == origin["targets"] + 1024 * 20480)
+    check(log.remaining([1]) == 1024 * len(bank.WEEK))
+    old_step = event(log, 1)
+    expect_error(lambda: log.fork().advance({**old_step, "reading_sha256": bank.PIN}))
+    expect_error(
+        lambda: log.fork().advance(
+            {**old_step, "reading_sha256": bank.PIN, "week_sha256": "a" * 64}
+        )
+    )
+    for _ in range(8 * len(bank.WEEK)):
+        log.advance({**event(log, 1, 128), **log.material([1], 128)})
+    check(log.remaining([1]) == 0 and log.seen["1"] == bank.LIMIT)
     expect_error(lambda: log.fork().advance({**event(log, 1), **log.material([1], 1)}))
     check(Ledger(origin, log.body).state() == log.state())
     check(all(log.remaining([w]) == 1024 for w in range(2, 16)))
@@ -116,14 +133,18 @@ def inputs():
                 sum(q.startswith(("by-", "edition-")) for p in pairs for q in p) * 128
             )
             check(sum(counts.values()) - before == entry["targets"] == 1048576)
-            check(books == entry["book_targets"] == 671744)
+            check(books == entry["book_targets"] > 524288)
+            if BLOCKS[b - 1] == 33:
+                check(len(fresh) == 25115)
+                check(counts["by"] + counts["edition"] == 9404416)
+                docs.update(fresh)
+                fresh.clear()
     check(
         counts["by"] + counts["hewiki"]
         == counts["edition"] + counts["enwiki"]
-        == 7340032
+        == 7340032 + len(bank.WEEK) * 524288
     )
-    check(counts["by"] + counts["edition"] == 9404416)
-    check(len(fresh) == 25115)
+    check(sum(counts.values()) == len(bank.ADDED) * 1048576)
     print(
         "Inputs OK.",
         len(work),

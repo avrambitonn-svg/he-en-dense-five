@@ -17,18 +17,19 @@ import time
 from copy import copy
 from pathlib import Path
 
-import live_course as course
 from fiveio import BASE, canonical, check, sha
+
+import live_course as course
 
 BRANCH = "live/866-v1"
 REF = "refs/heads/" + BRANCH
 REMOTE = BASE + ".git"
 UNIT = 1024
 MAX_BLOCK = 128
-MAX_BYTES = 16 << 20
+MAX_BYTES = 64 << 20
 PAGE = 64
 PAGE_LIMIT = 2048 * PAGE
-MAX_PAGES = 1024
+MAX_PAGES = 1536
 RETRY_DELAYS = (2, 8, 30, 90)
 KEYS = {
     "parent",
@@ -116,7 +117,11 @@ class Ledger:
 
     def material(self, group, steps):
         if self.course and 1 in group and self.seen["1"] + steps > course.BOUNDARY:
-            return {"reading_sha256": self.course}
+            marker = {"reading_sha256": self.course}
+            if self.seen["1"] + steps > course.WEEK_BOUNDARY:
+                check(bool(course.WEEK_PIN), "Unknown extension")
+                marker["week_sha256"] = course.WEEK_PIN
+            return marker
         return {}
 
     def _advance(self, row):
@@ -350,7 +355,11 @@ def progress(log):
         # The original dashboard is itself hashed and checked on every read.
         # Show the extra quota once its first signed update is part of history.
         limit = log.origin["limits"][str(i)]
-        left = (log.limit(i) if n > limit else limit) - n
+        active = log.limit(i) if n > limit else limit
+        if i == 1 and log.course and n <= course.WEEK_BOUNDARY:
+            # Preserve dashboards of clients that only knew c20 to c33.
+            active = min(active, course.WEEK_BOUNDARY)
+        left = active - n
         lines.append(f"| {name} | {i} | {n * UNIT:,} | {left * UNIT:,} |")
     lines += [
         "",
